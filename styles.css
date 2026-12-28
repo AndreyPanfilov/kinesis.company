@@ -696,7 +696,10 @@ button { font: inherit; cursor: pointer; }
 .form-status.is-success { color: #1d7a3e; }
 .form-status.is-error { color: #b3261e; }
 .form-status.is-sending { color: var(--muted); }
-/* Sending indicator: grey solid circle, sine pulse, centered on the message field */
+/* Sending indicator: grey solid circle, centered on the message field.
+   .sending = sine pulse while the request is in flight;
+   .done = rapid scale-down + fade, starting from the circle's current
+   animated size (--sp-start/--sp-op set by JS) so there is no size jump. */
 .field.is-sending { position: relative; }
 .field.is-sending textarea { opacity: 0.35; transition: opacity 0.25s ease; }
 .form-spinner {
@@ -707,11 +710,16 @@ button { font: inherit; cursor: pointer; }
   border-radius: 50%;
   background: #98a1ab;
   pointer-events: none;
-  animation: form-pulse 1.4s ease-in-out infinite alternate;
 }
+.form-spinner.sending { animation: form-pulse 1.4s ease-in-out infinite alternate; }
 @keyframes form-pulse {
   from { transform: scale(0.72); opacity: 0.45; }
   to { transform: scale(1.18); opacity: 0.95; }
+}
+.form-spinner.done { animation: form-fade 0.55s ease-in forwards; }
+@keyframes form-fade {
+  from { transform: scale(var(--sp-start, 1)); opacity: var(--sp-op, 1); }
+  to { transform: scale(0); opacity: 0; }
 }
 
 .direct-panel {
@@ -915,7 +923,8 @@ a.qr-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px;
   .mini-node { animation: none; opacity: 1; }
   .mini-core, .status-progress i, .caret { animation: none; }
   .feature, .btn { transition: none; }
-  .form-spinner { animation: none; opacity: 0.8; }
+  .form-spinner.sending { animation: none; opacity: 0.8; }
+  .form-spinner.done { animation: none; }
 }
 
 /* ---------- Insights (hub + article pages) ---------- */

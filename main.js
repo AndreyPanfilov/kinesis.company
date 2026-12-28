@@ -284,8 +284,25 @@
         if (slowTimer) clearTimeout(slowTimer);
         if (timeoutId) clearTimeout(timeoutId);
         if (placeSpinner) window.removeEventListener("resize", placeSpinner);
-        if (spinner && spinner.parentNode) spinner.parentNode.removeChild(spinner);
         if (taField && taField.parentNode) taField.parentNode.classList.remove("is-sending");
+        if (spinner) {
+          /* Fade out from the circle's CURRENT animated size/opacity (no size jump),
+             then remove the element after the fade finishes */
+          var cs = getComputedStyle(spinner);
+          var s = 1, o = 1;
+          if (cs.transform && cs.transform !== "none") {
+            var m = cs.transform.match(/matrix\(([^)]+)\)/);
+            if (m) s = Math.abs(parseFloat(m[1])) || 1;
+          }
+          o = parseFloat(cs.opacity);
+          if (!isFinite(o) || o <= 0) o = 1;
+          spinner.style.setProperty("--sp-start", s);
+          spinner.style.setProperty("--sp-op", o);
+          spinner.className = "form-spinner done";
+          setTimeout(function () {
+            if (spinner && spinner.parentNode) spinner.parentNode.removeChild(spinner);
+          }, 700);
+        }
         status.textContent = text;
         status.className = "form-status " + (ok ? "is-success" : "is-error");
         if (btn) btn.disabled = false;
@@ -313,7 +330,7 @@
       if (taField && taField.parentNode) {
         var field = taField.parentNode;
         spinner = document.createElement("span");
-        spinner.className = "form-spinner";
+        spinner.className = "form-spinner sending";
         spinner.setAttribute("aria-hidden", "true");
         /* getBoundingClientRect (not offset*): accurate despite .reveal transforms;
            inline position:relative guarantees the containing block */
