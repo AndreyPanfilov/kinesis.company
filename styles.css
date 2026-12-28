@@ -923,8 +923,17 @@ a.qr-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px;
   .mini-node { animation: none; opacity: 1; }
   .mini-core, .status-progress i, .caret { animation: none; }
   .feature, .btn { transition: none; }
-  .form-spinner.sending { animation: none; opacity: 0.8; }
-  .form-spinner.done { animation: none; }
+  /* Reduced motion: no scaling/movement — gentle opacity-only breathing */
+  .form-spinner.sending { animation: form-pulse-soft 1.4s ease-in-out infinite alternate; }
+  @keyframes form-pulse-soft {
+    from { opacity: 0.45; }
+    to { opacity: 0.95; }
+  }
+  .form-spinner.done { animation: form-fade-soft 0.55s ease-in forwards; }
+  @keyframes form-fade-soft {
+    from { opacity: var(--sp-op, 1); }
+    to { opacity: 0; }
+  }
 }
 
 /* ---------- Insights (hub + article pages) ---------- */
