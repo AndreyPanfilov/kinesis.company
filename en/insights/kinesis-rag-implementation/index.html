@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KINESIS RAG: How a RAG System Works in Practice</title>
+  <meta name="description" content="On-premise RAG implementation: multilingual archives, three-layer search, automatic preprocessing of scans and tables, cited answers. See how KINESIS RAG works.">
+  <link rel="canonical" href="https://www.kinesis.company/en/insights/kinesis-rag-implementation/">
+  <link rel="alternate" hreflang="vi" href="https://www.kinesis.company/insights/kinesis-rag-implementation/">
+  <link rel="alternate" hreflang="en" href="https://www.kinesis.company/en/insights/kinesis-rag-implementation/">
+  <link rel="alternate" hreflang="ru" href="https://www.kinesis.company/ru/insights/kinesis-rag-implementation/">
+  <link rel="alternate" hreflang="x-default" href="https://www.kinesis.company/insights/kinesis-rag-implementation/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KINESIS">
+  <meta property="og:title" content="KINESIS RAG: How a RAG System Works in Practice">
+  <meta property="og:description" content="On-premise RAG implementation: multilingual archives, three-layer search, automatic preprocessing of scans and tables, cited answers. See how KINESIS RAG works.">
+  <meta property="og:url" content="https://www.kinesis.company/en/insights/kinesis-rag-implementation/">
+  <meta property="og:image" content="https://www.kinesis.company/assets/insights/final_article_05_en_fig1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f6f4">
+
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="../../">
+        <img class="brand-logo" src="../../../assets/logo-lockup.png" alt="KINESIS" width="168" height="32">
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../../#product">Product</a></li>
+        <li><a href="../../#how">How it works</a></li>
+        <li><a href="../../#for">Who it's for</a></li>
+        <li><a href="../../#faq">FAQ</a></li>
+        <li><a href="../" class="is-current">Insights</a></li>
+        <li><a href="../../#about">About</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-href="https://www.kinesis.company/insights/kinesis-rag-implementation/">VI</button>
+          <button type="button" class="lang-btn is-active" data-href="https://www.kinesis.company/en/insights/kinesis-rag-implementation/">EN</button>
+          <button type="button" class="lang-btn" data-href="https://www.kinesis.company/ru/insights/kinesis-rag-implementation/">RU</button>
+        </div>
+        <a class="btn btn-primary nav-cta" href="../../#contact">Consultation</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul>
+        <li><a href="../../#product">Product</a></li>
+        <li><a href="../../#how">How it works</a></li>
+        <li><a href="../../#for">Who it's for</a></li>
+        <li><a href="../../#faq">FAQ</a></li>
+        <li><a href="../">Insights</a></li>
+        <li><a href="../../#about">About</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+        <li><a class="btn btn-primary" href="../../#contact">Consultation</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section article-section">
+      <div class="article-wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../">Home</a><span aria-hidden="true"> → </span><a href="../">Insights</a><span aria-hidden="true"> → </span><span>Part 5 of 5</span>
+        </nav>
+        
+        <p class="byline">28 Dec 2026 · 8 min read · Part 5 of 5</p>
+        <h1>KINESIS RAG: How a RAG System Works in Practice</h1>
+<blockquote>Our company builds intelligent systems for business document management and workflow automation. This article is educational, based on publicly available sources. All the information provided and the links to sources have been manually verified.</blockquote>
+<div class="takeaways"><h2>Key takeaways</h2>
+<ul><li>KINESIS RAG is a practical implementation of the approach described in the previous parts: from file inventory and recognition to search and answer generation with source links.</li><li>The system deploys entirely on the client's equipment: documents, queries, and processing results do not leave the company's infrastructure.</li><li>Supports multilingual archives (Vietnamese, English, Russian, and others) with a three-layer search organization: original text, English, and Vietnamese search layers.</li><li>Automatic document preprocessing: scan alignment, page classification, table reconstruction, recognition of signatures and stamps.</li><li>Search combines several mechanisms: SQL queries on structured data, semantic search, and keyword search.</li></ul>
+</div>
+<h2>A practical example: our implementation</h2>
+<p>In our implementation — KINESIS RAG, a system for intelligent search and work with corporate documentation — the same approach described in Part 2 is applied. The system deploys entirely on the client's equipment and is designed for real documents: scans, digital files, tables, images, signatures, and stamps. It is built for multilingual archives, including documents in Vietnamese, English, Russian, and other languages.</p>
+<p>For search organization, a three-layer data representation is used: the original text is preserved in the source language, while additional search representations are built in English and Vietnamese. Thus, search runs through two main language layers — EN and VN — while the original document content is not lost. This is especially convenient for companies in Vietnam that work with foreign clients, partners, or employees and use documentation in several languages.</p>
+<p>One of the main advantages of this approach is that corporate data never leaves the client's infrastructure. Document processing, search-base preparation, and answer generation all run locally, without needing to reach out to external AI providers or use cloud APIs. This preserves control over information and avoids variable costs for processing each individual document or query. The system uses Docker containers to launch and manage AI models and services, and processing can be distributed across several GPUs.</p>
+<p>We treat the "paper reality" (described in Part 1) not as an exceptional case but as a fundamental constraint that must be considered in system design. That is why particular attention is paid not only to answer generation but also to automated document preprocessing. For example, before recognition the system can automatically align pages of scans and photos: fix a small tilt, rotate a page if it was scanned sideways or upside down. This helps avoid errors that occur when OCR has to work with a wrongly oriented image.</p>
+<p>For mixed documents, preliminary page classification is used: the system determines what type of content it is dealing with and routes it to the appropriate processing stage. Pages with text and document structure are processed with OCR, while images and graphic materials are processed with Vision-Language models. This is especially useful for files where ordinary text sits alongside images, diagrams, banners, or other visual elements. The system also recognizes signatures and stamps, and when a digital signature is present, it verifies it separately, giving that result priority over visual recognition.</p>
+<p>A separate task is working with tables. In ordinary scans they often turn into a set of rows and numbers, losing the original structure. KINESIS uses a specialized module that reconstructs complex tables by the coordinates of recognized elements, including merged cells. The text of each cell is processed with a recognition-confidence check: if the content cannot be reliably read, it is marked as unreadable rather than substituted with a guess value.</p>
+<p>The search process too is built not around a single universal method but around several complementary mechanisms. First, a small language model analyzes the query and extracts structured conditions from it: document type, organizations and people, dates, signature status, amount and currency, and other parameters. Then SQLite is used for fast document filtering by these conditions and exact search on extracted metadata. For example, if you need to find the amount of a specific contract or pick invoices for a certain period, there is no need to run a semantic search across the whole archive every time.</p>
+<p>After preliminary query analysis, the system uses SQL to search structured data extracted during document processing. This lets it pull concrete values directly from the database: for example, contract amounts and currencies, dates, company names, numbers, and identifiers. SQL also lets it run precise selections by given conditions — for example, finding invoices for a certain period or contracts with a certain signature status. Thus, structured data acts not only as a filtering tool but also as an independent source of information for answer formation.</p>
+<p>In parallel, two more search mechanisms run. First — semantic search over brief document summaries, which helps find needed information even when the query wording differs from the original text. Second — keyword search. In our system, keywords are selected with the document's content and meaning in mind, not merely by frequency of appearance in the text. This helps find documents by important terms and formulations that may be non-obvious in ordinary word search.</p>
+<p>The results of the SQL query and both search mechanisms are combined into a single list of matching documents. Then the needed fragments are extracted from the most relevant documents, and together with structured data they are used to form the answer. This approach lets the system combine precision on specific values, semantic search, and keyword search.</p>
+<p>As a result, the system can effectively handle both point queries ("what is the amount of this contract?") and questions requiring understanding of document content ("find contracts with renewal terms"), using the most appropriate information sources for each type of query.</p>
+<p>When working with long documents, the system does not stop at analyzing the first pages or an initial fragment. The document is processed in sequential parts, after which the extracted information and brief summaries are merged into a single description of the whole file. As a result, the search base stores not only information about the beginning of a document but its content as a whole. This raises the chance of finding the needed terms, amounts, or other facts even if they sit far from the start of a multi-page document.</p>
+<p>Each answer includes a link to the source file and the specific fragment from which the information was taken. This lets a user trace the origin of the result and verify it against the original. For contracts, financial documents, and other information requiring precision, this traceability is fundamentally important: the user receives not just a language-model assertion but an answer with its documentary basis indicated.</p>
+<p>Working with the archive is automated too. On re-scanning folders, the system detects new, changed, and missing files, identifies duplicates, and excludes re-processing of identical documents. Only new or changed materials are added to the search bases, so when the archive is updated there is no need to re-process all its content each time. If a file could not be processed, it is automatically returned to the queue for a retry on the next run. This helps keep the search base up to date and reduces unnecessary processing.</p>
+<p>The result is not just a chat interface on top of a language model but a full-fledged system for working with corporate documentation: from file inventory, recognition, and structured-data extraction to search-base organization, retrieval of relevant information, and answer formation with source links.</p>
+<p>At the same time, we do not treat RAG as a universal solution for all business processes. Its main job is to make existing documentation accessible, structured, and convenient to search and process. For many companies, that alone can already deliver tangible practical results without needing to deploy complex agentic architectures or fully change existing workflows.</p>
+<figure><img src="../../../assets/insights/final_article_05_en_fig1.png" alt="KINESIS RAG: from real documents to a verifiable answer" loading="lazy"><figcaption>KINESIS RAG: from real documents to a verifiable answer</figcaption></figure>
+<h2>Next step</h2>
+<p>If the office reality described in Part 1 turned out to be too accurate (and unpleasant) for you, taking the next step is simpler than it seems: start with one workflow and a small set of real documents.</p>
+<p>Want to evaluate whether a RAG system fits your document workflows? Contact us for a short assessment: tell us how your document work is organized, and we will propose a realistic deployment and pilot option.</p>
+<p>This comes with no obligation. The goal is to determine which tasks can really be solved with RAG, what results you can expect, and what resources that will require.</p>
+        <nav class="part-nav" aria-label="Series navigation">
+          <a href="../rag-pilot-checklist/">← Part 4</a>
+          <span></span>
+          <a class="series-restart" href="../document-chaos-cost-smb/">Read the series from Part 1 →</a>        </nav>
+        <p class="back-to-hub"><a href="../">← Back to Insights</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand brand-footer" href="../../">
+        <img class="brand-logo brand-logo-footer" src="../../../assets/logo-lockup-light.png" alt="KINESIS" width="140" height="24">
+      </a>
+      <p class="footer-links"><a href="../">Insights</a></p>
+      <p class="footer-legal">CÔNG TY TNHH KINESIS · Tax code 0317474288 · No. 3, Nguyen Co Thach St., An Khanh Ward, Ho Chi Minh City</p>
+      <p class="footer-rights">© 2026 KINESIS. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var t = document.querySelector('.nav-toggle');
+      var m = document.getElementById('mobile-menu');
+      t.addEventListener('click', function () {
+        m.hidden = !m.hidden;
+        t.setAttribute('aria-expanded', String(!m.hidden));
+      });
+      m.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { m.hidden = true; });
+      });
+      document.querySelectorAll('.lang-btn[data-href]').forEach(function (b) {
+        b.addEventListener('click', function () { window.location.href = b.getAttribute('data-href'); });
+      });
+    })();
+  </script>
+</body>
+</html>

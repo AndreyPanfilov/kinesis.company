@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Pilot RAG: Limitations, Checklist, 5 Questions</title>
+  <meta name="description" content="Five factors: data quality, security, cost, evaluation, workflow adaptation. A practical pilot path, vendor checklist, 5 questions before you sign.">
+  <link rel="canonical" href="https://www.kinesis.company/en/insights/rag-pilot-checklist/">
+  <link rel="alternate" hreflang="vi" href="https://www.kinesis.company/insights/rag-pilot-checklist/">
+  <link rel="alternate" hreflang="en" href="https://www.kinesis.company/en/insights/rag-pilot-checklist/">
+  <link rel="alternate" hreflang="ru" href="https://www.kinesis.company/ru/insights/rag-pilot-checklist/">
+  <link rel="alternate" hreflang="x-default" href="https://www.kinesis.company/insights/rag-pilot-checklist/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KINESIS">
+  <meta property="og:title" content="How to Pilot RAG: Limitations, Checklist, 5 Questions">
+  <meta property="og:description" content="Five factors: data quality, security, cost, evaluation, workflow adaptation. A practical pilot path, vendor checklist, 5 questions before you sign.">
+  <meta property="og:url" content="https://www.kinesis.company/en/insights/rag-pilot-checklist/">
+  <meta property="og:image" content="https://www.kinesis.company/assets/insights/final_article_04_en_fig1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f6f4">
+
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="../../">
+        <img class="brand-logo" src="../../../assets/logo-lockup.png" alt="KINESIS" width="168" height="32">
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../../#product">Product</a></li>
+        <li><a href="../../#how">How it works</a></li>
+        <li><a href="../../#for">Who it's for</a></li>
+        <li><a href="../../#faq">FAQ</a></li>
+        <li><a href="../" class="is-current">Insights</a></li>
+        <li><a href="../../#about">About</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-href="https://www.kinesis.company/insights/rag-pilot-checklist/">VI</button>
+          <button type="button" class="lang-btn is-active" data-href="https://www.kinesis.company/en/insights/rag-pilot-checklist/">EN</button>
+          <button type="button" class="lang-btn" data-href="https://www.kinesis.company/ru/insights/rag-pilot-checklist/">RU</button>
+        </div>
+        <a class="btn btn-primary nav-cta" href="../../#contact">Consultation</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul>
+        <li><a href="../../#product">Product</a></li>
+        <li><a href="../../#how">How it works</a></li>
+        <li><a href="../../#for">Who it's for</a></li>
+        <li><a href="../../#faq">FAQ</a></li>
+        <li><a href="../">Insights</a></li>
+        <li><a href="../../#about">About</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+        <li><a class="btn btn-primary" href="../../#contact">Consultation</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section article-section">
+      <div class="article-wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../">Home</a><span aria-hidden="true"> → </span><a href="../">Insights</a><span aria-hidden="true"> → </span><span>Part 4 of 5</span>
+        </nav>
+        
+        <p class="byline">28 Dec 2026 · 12 min read · Part 4 of 5</p>
+        <h1>How to Pilot RAG in Your Company: Limitations, a Checklist, and 5 Questions to Ask Vendors</h1>
+<blockquote>Our company builds intelligent systems for business document management and workflow automation. This article is educational, based on publicly available sources. All the information provided and the links to sources have been manually verified.</blockquote>
+<div class="takeaways"><h2>Key takeaways</h2>
+<ul><li>Budget for five factors affecting RAG results: data quality, access rights, technical costs, evaluation, and workflow adaptation [C07].</li><li>Start with one high-friction workflow: record baseline metrics, run a pilot, measure results, and scale only where it is truly justified [C04].</li><li>Before full deployment, verify that the system provides answers with source links and passes a faithfulness check against the source documents [C18].</li><li>When using external APIs, track per-query cost from the first weeks of operation. With local deployment, the cost structure is different: instead of paying for tokens, you need to account for hardware and its maintenance [C30].</li><li>For many SMB tasks, a regular RAG system is enough. Complex agentic architectures are not always needed.</li></ul>
+</div>
+<h2>Capabilities and limitations of RAG</h2>
+<p>RAG (Retrieval-Augmented Generation) combines document search with the capabilities of large language models (LLMs). Instead of relying solely on the model's own knowledge, the system finds relevant fragments of corporate documentation and uses them to form an answer.</p>
+<p>This lets you work with the company's internal information without retraining the language model on every new document. However, practical effectiveness depends not only on the chosen model but also on the quality of document preparation, the organization of search, and the architecture of the whole system.</p>
+<p>Let's walk through the key factors that affect the result of deployment and that you should consider when choosing a business solution.</p>
+<h3>Data quality</h3>
+<p>You have already met this problem: in Part 1, where we mentioned estimated losses averaging $12.9 million a year (2020 data) [C07], and in Part 2, in the "garbage in" section, where we explained the mechanism behind it. Adoption data show the scale of the problem: 38% of organizations face data that does not update, and 31% are limited by data silos [C08].</p>
+<p>For RAG, the quality of the source documents matters directly. If the corporate archive contains duplicates, outdated versions of contracts, poorly readable scans, or tables with complex structure, this can affect search results and answer formation. At the same time, not every such problem requires manual cleanup of the entire archive before deployment.</p>
+<p>A RAG pilot can also serve as a practical documentation audit. For example, if the system detects several versions of the same contract or cannot correctly extract data from a scanned table, this surfaces problems that used to go unnoticed. In our system, some of these tasks are handled automatically by preparation, cleanup, and structuring tools.</p>
+<p>Therefore, when choosing a RAG solution, it matters to evaluate not only the quality of the language model but also the capability to process real corporate files. The better a system handles source documents, the less additional effort is needed to prepare data.</p>
+<h3>Security</h3>
+<p>One documented attack on RAG systems is the so-called "indirect prompt injection." Adversaries can deliberately inject instructions into data that is highly likely to land in the system's search results — this method has already been demonstrated against real-world systems [C20]. In plain terms, instructions hidden inside a document (for example, in a supplier's PDF or an attachment to an email from an unknown sender) can be mistakenly read by the model as guidance for action rather than as ordinary document content.</p>
+<p>For an ordinary document search system, this does not mean every uploaded file automatically represents a threat. However, when designing a solution it matters to consider the origin of documents, the rules for their processing, and the authorities granted to the system. One access-differentiation mechanism is role-based access control (RBAC), where permissions determine what actions a user can perform on specific resource types [C24].</p>
+<p>An additional layer of protection is provided by local deployment of the RAG system: documents, queries, and information processing stay inside the company's infrastructure, without passing data to external AI providers. This reduces the risk of confidential information leaking through third-party APIs and preserves control over corporate data. On top of that, local placement and local processing of most documents is mandatory for businesses under the laws of many countries. At the same time, local placement does not remove the need to configure access rights correctly and to protect infrastructure.</p>
+<p>Business concerns are well-founded: 38% of organizations fear giving AI agents access to confidential or regulated data [C08], and 49% of security leaders name the use of autonomous AI agents as a serious cause for concern [C15]. It matters, however, to distinguish ordinary search systems from autonomous agents capable of independently performing operations: the level of granted authority and the corresponding security requirements differ substantially between them!</p>
+<h3>Cost control</h3>
+<p>The cost question has several aspects: what constrains adoption, which components increase cost, and how total cost of ownership (TCO) is calculated.</p>
+<p>According to McKinsey's 2026 survey, about 20% of respondents said that AI-related operating costs (including token costs) became an obstacle to broader adoption [C11]. Agentic architectures can increase per-query cost 3.6× compared to alternative approaches [C19]. That is why complex architectures should be applied only where the workflow truly requires it.</p>
+<p>The main cost components of a cloud RAG solution include:</p>
+<ul><li><strong>LLM API usage</strong> — from $0.10 per million input tokens at the cheapest tier on OpenAI's official pricing page [C30].</li><li><strong>Vector database hosting</strong> — from a free tier up to paid tiers, for example from $50/month on the Pinecone platform [C31].</li><li><strong>Long-context usage</strong> — filling a 1M-token context window takes about 60 seconds and can cost from $0.50 to $20 per query according to vendor materials [C28]. This is usage cost, not a license fee.</li></ul>
+<p>When planning a budget, token costs should be treated as a variable, dependent on the volume of use. The cost of a single query can differ substantially depending on document length, the volume of context passed, and the chosen model. That is why it makes sense to estimate cost on the company's real documents and queries, not on a vendor's demo materials.</p>
+<p>There is also an alternative approach — local deployment. Running the model on your own hardware eliminates per-token payments to an external API, because processing happens without third-party calls or a cloud-inference subscription. Instead, you need to account for the cost of GPUs, electricity, maintenance, and infrastructure itself.</p>
+<p>For companies that care about not sending confidential corporate and personal data to external AI servers, local placement can be a particularly attractive option — and in most cases a mandatory condition under government laws. The cost structure itself changes too: instead of variable per-query cost, the company gets mostly infrastructure costs.</p>
+<p>Thus, cloud and local solutions should be compared not only on per-query cost but on total cost of ownership, taking into account expected load, security requirements, and service life.</p>
+<h3>Quality evaluation</h3>
+<p>You cannot manage what you cannot measure — and the quality of RAG system answers is no exception. Even if a demo looks impressive, that does not yet mean the system handles real documents and employee queries equally well.</p>
+<p>The peer-reviewed RAGAS methodology allows evaluating RAG pipelines (retrieval-augmented generation) without using reference answers. It covers criteria such as faithfulness (is the answer supported by the retrieved context?) and relevance [C18].</p>
+<p>When evaluating solutions, it is worth using a sample of the company's real queries and documents. It matters to check how accurately the system finds the needed information, whether it mixes data from different documents, and whether the origin of the generated answer can be traced.</p>
+<p>A particularly useful capability is getting links to source files and the specific fragments the answer is based on. This lets an employee verify the information independently rather than accepting the generated result on faith.</p>
+<p>"How do you measure whether the answers are right?" is a good starting point for a deployment conversation. The answer should include a concrete verification methodology and testing examples, not just general statements about the accuracy of the model used.</p>
+<h3>Workflow adaptation</h3>
+<p>The last factor is less about technology and more about how the company uses the new system in daily work.</p>
+<p>According to Gartner analysis, many organizations struggle to move from pilots to full AI use [C29]. Deloitte's 2026 study also emphasizes the need to match the level of AI autonomy with the processes for governance, monitoring, and accountability [C14].</p>
+<p>However, it matters to understand that not every RAG deployment requires a large organizational transformation. A corporate document search system can be used as a standalone tool that supplements existing workflows without having to restructure the company's entire IT infrastructure.</p>
+<p>For small and medium-sized businesses, it is often enough to start with one document set and one specific task: for example, finding terms in contracts, working with technical documentation, or pulling information from internal guidelines. As practical results come in, additional sources can be connected and functionality expanded.</p>
+<p>Autonomous AI agents capable of independently making decisions and performing operations are a separate level of automation. They can be useful in certain scenarios but are not a prerequisite for effective use of RAG.</p>
+<h2>A practical approach for SMBs</h2>
+<p>So where do you start? The approach below is not a complex corporate-transformation methodology but a sequence of steps that lets you check the practical value of RAG on one specific task.</p>
+<h3>Pick a workflow → set baseline metrics → run a pilot → measure results → scale</h3>
+<p>Pick one document-related workflow where information-search problems show up most clearly. For example, invoice processing, contract search, renewal-date tracking, or working with technical documentation.</p>
+<p>First, record baseline metrics: time to complete one task, error frequency, and cost to process one unit of document. For accounts-payable processes, you can reference the Ardent Partners and Levvel Research data from the previous parts [C04][C05].</p>
+<p>Then prepare a sample of real documents, including non-standard and complex examples. These make it easiest to see how well the system handles the company's everyday documentation rather than only pre-prepared demo files.</p>
+<p>Run a pilot and compare results against the baseline. Pay attention not only to search speed but also to answer accuracy, ease of use, quality of source links, and the system's ability to find information in documents of different formats.</p>
+<p>Scale the solution only if the measured effect justifies the cost. Start with a basic RAG system — search and answer generation. Add agentic features (autonomous actions) only where the process requires not just retrieving information but performing concrete operations. This avoids unjustified architecture complexity and extra costs that in some scenarios can reach 3.6× compared to alternative approaches [C19].</p>
+<p>One more important point: define in advance what will count as a successful pilot result. It can be a reduction in search time, a reduction in error counts, or the ability to process a larger documentation volume without increasing staff workload.</p>
+<figure><img src="../../../assets/insights/final_article_04_en_fig1.png" alt="The pilot path: from one workflow to a justified scale-up" loading="lazy"><figcaption>The pilot path: from one workflow to a justified scale-up</figcaption></figure>
+<h3>What to check during the pilot</h3>
+<ul><li><strong>Answer quality:</strong> do answers match the content of the source documents? Check accuracy and faithfulness on real examples [C18].</li><li><strong>Traceability:</strong> can a user open the source document and find the specific fragment the answer is based on?</li><li><strong>Document handling:</strong> how well does the system process scans, tables, complex structures, and documents of different formats?</li><li><strong>Access control:</strong> can user access to certain documents and resources be limited according to their authorities (for a multi-user system) [C24]?</li><li><strong>Security:</strong> how does the system handle untrusted documents, and what measures are in place to protect against malicious instructions (prompt injection) [C20]?</li><li><strong>Cost transparency:</strong> how is per-query cost calculated, and what costs arise as load increases [C30][C31]?</li><li><strong>Local deployment:</strong> is it possible to place the system on the company's own equipment if rules for corporate and personal data require it?</li><li><strong>Vendor independence:</strong> can documents and related metadata be exported? Are open-source components used, such as Chroma, FAISS, or pgvector [C32][C33][C34]?</li></ul>
+<p>These questions do not have to turn into a complex procurement procedure, and not all of them are mandatory. Their job is to help you understand how well the chosen solution matches the company's real tasks and what capabilities will remain available as the system develops.</p>
+<h2>What's next?</h2>
+<p>In the next — final — part, we will walk through a practical example: how our KINESIS RAG system is built, what tasks it solves, and which approaches it uses to work with real corporate documents.</p>
+<h2>References</h2>
+<ul><li>[C04] Ardent Partners, AP Metrics That Matter 2025 (212 AP professionals) — <a href="https://www.datocms-assets.com/80283/1744404602-ardent-partners-ap-metrics-that-matter-in-2025-pagero-final.pdf">https://www.datocms-assets.com/80283/1744404602-ardent-partners-ap-metrics-that-matter-in-2025-pagero-final.pdf</a></li><li>[C05] Levvel Research, as cited by Loopfour, "12 accounting workflows to automate first" — <a href="https://loopfour.ai/blog/accounting-workflows-to-automate-first">https://loopfour.ai/blog/accounting-workflows-to-automate-first</a> ; <a href="https://valitract.com/invoice-processing-cost/">https://valitract.com/invoice-processing-cost/</a></li><li>[C07] Gartner, data-quality topic page — <a href="https://www.gartner.com/en/data-analytics/topics/data-quality">https://www.gartner.com/en/data-analytics/topics/data-quality</a></li><li>[C08] ChapsVision/Argonos, State of Enterprise Agentic AI in 2026 — <a href="https://www.argonos.com/white-paper/the-state-of-enterprise-agentic-ai-in-2026/">https://www.argonos.com/white-paper/the-state-of-enterprise-agentic-ai-in-2026/</a></li><li>[C11] McKinsey, The State of AI (2026 global survey) — <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai">https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai</a></li><li>[C14] Deloitte, State of AI in the Enterprise 2026 — <a href="https://www.deloitte.com/global/en/what-we-do/capabilities/ai/research/state-of-ai-in-the-enterprise-2026.html">https://www.deloitte.com/global/en/what-we-do/capabilities/ai/research/state-of-ai-in-the-enterprise-2026.html</a></li><li>[C15] Forrester, "The state of agentic AI in 2026" — <a href="https://www.forrester.com/blogs/the-state-of-agentic-ai-in-2026-companies-are-chasing-few-are-catching/">https://www.forrester.com/blogs/the-state-of-agentic-ai-in-2026-companies-are-chasing-few-are-catching/</a></li><li>[C18] RAGAS, reference-free evaluation of RAG pipelines (arXiv:2309.15217) — <a href="https://arxiv.org/abs/2309.15217">https://arxiv.org/abs/2309.15217</a></li><li>[C19] ACL 2026 industry track: Enhanced vs Agentic RAG comparison — <a href="https://aclanthology.org/2026.acl-industry.5/">https://aclanthology.org/2026.acl-industry.5/</a></li><li>[C20] Greshake et al., indirect prompt injection against real-world systems (arXiv:2302.12173) — <a href="https://arxiv.org/abs/2302.12173">https://arxiv.org/abs/2302.12173</a></li><li>[C24] Weaviate documentation, role-based access control (RBAC) — <a href="https://docs.weaviate.io/weaviate/configuration/rbac">https://docs.weaviate.io/weaviate/configuration/rbac</a></li><li>[C28] LlamaIndex blog, "Towards long-context RAG" — <a href="https://www.llamaindex.ai/blog/towards-long-context-rag">https://www.llamaindex.ai/blog/towards-long-context-rag</a></li><li>[C29] Gartner press release (Dec 9, 2026): 35% of organizations locked in the AI pilot phase — <a href="https://www.gartner.com/en/newsroom/press-releases/2026-12-09-gartner-says-35-percent-of-organizations-remain-locked-in-the-ai-pilot-phase">https://www.gartner.com/en/newsroom/press-releases/2026-12-09-gartner-says-35-percent-of-organizations-remain-locked-in-the-ai-pilot-phase</a></li><li>[C30] OpenAI, official API pricing page — <a href="https://developers.openai.com/api/docs/pricing">https://developers.openai.com/api/docs/pricing</a></li><li>[C31] Pinecone, official pricing page — <a href="https://www.pinecone.io/pricing/">https://www.pinecone.io/pricing/</a></li><li>[C32] Chroma documentation — <a href="https://docs.trychroma.com/docs/overview/introduction">https://docs.trychroma.com/docs/overview/introduction</a></li><li>[C33] FAISS repository — <a href="https://github.com/facebookresearch/faiss">https://github.com/facebookresearch/faiss</a></li><li>[C34] pgvector repository — <a href="https://github.com/pgvector/pgvector">https://github.com/pgvector/pgvector</a></li></ul>
+        <nav class="part-nav" aria-label="Series navigation">
+          <a href="../rag-evidence-case-studies/">← Part 3</a>
+          <a href="../kinesis-rag-implementation/">Part 5 →</a>        </nav>
+        <p class="back-to-hub"><a href="../">← Back to Insights</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand brand-footer" href="../../">
+        <img class="brand-logo brand-logo-footer" src="../../../assets/logo-lockup-light.png" alt="KINESIS" width="140" height="24">
+      </a>
+      <p class="footer-links"><a href="../">Insights</a></p>
+      <p class="footer-legal">CÔNG TY TNHH KINESIS · Tax code 0317474288 · No. 3, Nguyen Co Thach St., An Khanh Ward, Ho Chi Minh City</p>
+      <p class="footer-rights">© 2026 KINESIS. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var t = document.querySelector('.nav-toggle');
+      var m = document.getElementById('mobile-menu');
+      t.addEventListener('click', function () {
+        m.hidden = !m.hidden;
+        t.setAttribute('aria-expanded', String(!m.hidden));
+      });
+      m.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { m.hidden = true; });
+      });
+      document.querySelectorAll('.lang-btn[data-href]').forEach(function (b) {
+        b.addEventListener('click', function () { window.location.href = b.getAttribute('data-href'); });
+      });
+    })();
+  </script>
+</body>
+</html>

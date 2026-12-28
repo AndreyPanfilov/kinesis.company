@@ -14,14 +14,16 @@
     "how": "How it works",
     "for": "Who it's for",
     "faq": "FAQ",
+    "insights": "Insights",
+    "insights.href": "/en/insights/",
     "about": "About",
     "contact": "Contact",
     "cta": "Consultation"
   },
   "hero": {
     "eyebrow": "KINESIS AI — Enterprise-Grade. 100% Private & Local.",
-    "titleA": "Local AI Assistant & RAG System for Business.",
-    "titleAccent": "Ask anything about your documents. Get answers with exact citations.",
+    "titleA": "Ask anything about your business documents.",
+    "titleAccent": "Get answers — with exact sources.",
     "sub": "KINESIS AI runs entirely on a secure, custom-designed server installed inside your office. It reads, sorts, and generates answers from your contracts, invoices, and reports using a local AI model. Stop uploading sensitive company data to public AI. Your documents never leave the building. You own it, you control it.",
     "ctaPrimary": "Request a Consultation",
     "ctaSecondary": "Watch demo",
@@ -102,7 +104,7 @@
       "title": "Investment & Pricing",
       "f1": {
         "k": "Software & Setup Fee",
-        "v": "Starting at $8,000. (Pre-Tet Launch Offer: Lock in this rate before the Lunar New Year. Standard pricing applies after Tet.)"
+        "v": "Starting at $8,000 - $10,000 USD. This covers software licensing, custom deployment, and indexing of your initial document archive."
       },
       "f2": {
         "k": "Custom Hardware (Separate Budget)",
@@ -218,7 +220,7 @@
     "eyebrow": "Contact",
     "title": "Request a Consultation",
     "lead": "Tell us briefly about your documents and your office setup. We'll reply with a custom software plan, hardware specs, and an official quote.",
-    "priceline": "Pre-Tet Launch Offer: Software setup starts at $8,000. We are offering this discounted rate for our first 3 clients before the Lunar New Year. Standard pricing applies thereafter. Custom hardware is a separate budget.",
+    "priceline": "Early Client Pricing: Software setup starts at $8,000. We are offering this discounted rate for our first 3 clients before Tet. Standard pricing applies thereafter. Custom hardware is a separate budget. Also, you can ask us about state grants for integrating AI into your business.",
     "form": {
       "name": "Full name",
       "company": "Company",

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài viết — KINESIS</title>
+  <meta name="description" content="Chuỗi 5 phần dựa trên số liệu đã kiểm chứng về sự hỗn loạn tài liệu trong doanh nghiệp — và hệ thống RAG tại chỗ khắc phục nó như thế nào.">
+  <link rel="canonical" href="https://www.kinesis.company/insights/">
+  <link rel="alternate" hreflang="vi" href="https://www.kinesis.company/insights/">
+  <link rel="alternate" hreflang="en" href="https://www.kinesis.company/en/insights/">
+  <link rel="alternate" hreflang="ru" href="https://www.kinesis.company/ru/insights/">
+  <link rel="alternate" hreflang="x-default" href="https://www.kinesis.company/insights/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KINESIS">
+  <meta property="og:title" content="Bài viết — KINESIS">
+  <meta property="og:description" content="Chuỗi 5 phần dựa trên số liệu đã kiểm chứng về sự hỗn loạn tài liệu trong doanh nghiệp — và hệ thống RAG tại chỗ khắc phục nó như thế nào.">
+  <meta property="og:url" content="https://www.kinesis.company/insights/">
+  <meta property="og:image" content="https://www.kinesis.company/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f6f4">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="../">
+        <img class="brand-logo" src="../assets/logo-lockup.png" alt="KINESIS" width="168" height="32">
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../#product">Sản phẩm</a></li>
+        <li><a href="../#how">Cách hoạt động</a></li>
+        <li><a href="../#for">Dành cho ai</a></li>
+        <li><a href="../#faq">Câu hỏi</a></li>
+        <li><a href="./" class="is-current">Bài viết</a></li>
+        <li><a href="../#about">Về chúng tôi</a></li>
+        <li><a href="../#contact">Liên hệ</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-href="https://www.kinesis.company/insights/">VI</button>
+          <button type="button" class="lang-btn" data-href="https://www.kinesis.company/en/insights/">EN</button>
+          <button type="button" class="lang-btn" data-href="https://www.kinesis.company/ru/insights/">RU</button>
+        </div>
+        <a class="btn btn-primary nav-cta" href="../#contact">Yêu cầu Tư vấn</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul>
+        <li><a href="../#product">Sản phẩm</a></li>
+        <li><a href="../#how">Cách hoạt động</a></li>
+        <li><a href="../#for">Dành cho ai</a></li>
+        <li><a href="../#faq">Câu hỏi</a></li>
+        <li><a href="./">Bài viết</a></li>
+        <li><a href="../#about">Về chúng tôi</a></li>
+        <li><a href="../#contact">Liên hệ</a></li>
+        <li><a class="btn btn-primary" href="../#contact">Yêu cầu Tư vấn</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section insights-section">
+      <div class="sec-head">
+        <p class="eyebrow">KINESIS</p>
+        <h1>Bài viết</h1>
+        <p class="sec-intro">Chuỗi 5 phần dựa trên số liệu đã kiểm chứng về sự hỗn loạn tài liệu trong doanh nghiệp — và hệ thống RAG tại chỗ khắc phục nó như thế nào.</p>
+      </div>
+      <div class="insights-grid">
+        <article class="insight-card">
+          <img src="../assets/insights/final_article_01_vi_fig1.png" alt="Lảng phí tìm kiếm (Atlassian, 2025) — % nhân viên" loading="lazy">
+          <p class="insight-part">Phần 1/5</p>
+          <h3><a href="document-chaos-cost-smb/">Cái giá của sự hỗn loạn tài liệu (và vì sao chatbot không khắc phục được)</a></h3>
+          <p>25% tuần làm việc mất vào tìm kiếm, 8,6% giá trị hợp đồng bị xói mòn. Con số đã kiểm chứng về hỗn loạn tài liệu — và vì sao chatbot không khắc phục được.</p>
+          <p class="insight-meta">13 phút đọc · 28/12/2026</p>
+        </article>
+        <article class="insight-card">
+          <img src="../assets/insights/final_article_02_vi_fig1.png" alt="Quy trình RAG hoạt động thế nào: từ tài liệu đến câu trả lời có trích dẫn" loading="lazy">
+          <p class="insight-part">Phần 2/5</p>
+          <h3><a href="rag-agentic-rag-business/">RAG và Agentic RAG cho doanh nghiệp: chúng giải quyết những vấn đề gì?</a></h3>
+          <p>RAG trả lời từ chính file của bạn với trích dẫn kiểm tra được. Điều nó bổ sung, điều nó không sửa, và khi hành động nhiều bước của Agentic RAG đáng giá 3,6×.</p>
+          <p class="insight-meta">15 phút đọc · 28/12/2026</p>
+        </article>
+        <article class="insight-card">
+          <img src="../assets/insights/final_article_03_vi_fig1.png" alt="Khoảng cách chấp nhận: thí điểm so với triển khai thực tế (ChapsVision/Argonos, 2026)" loading="lazy">
+          <p class="insight-part">Phần 3/5</p>
+          <h3><a href="rag-evidence-case-studies/">Sự thật cho thấy điều gì: Các số liệu đã kiểm chứng, các trường hợp triển khai cụ thể và khoảng cách trong việc áp dụng</a></h3>
+          <p>Các con số kiểm chứng cho business case RAG, bốn triển khai được nêu tên kèm nhãn nguồn, và khoảng cách áp dụng: chỉ 10% doanh nghiệp lớn có Agentic AI.</p>
+          <p class="insight-meta">11 phút đọc · 28/12/2026</p>
+        </article>
+        <article class="insight-card">
+          <img src="../assets/insights/final_article_04_vi_fig1.png" alt="Lộ trình dự án thí điểm: từ một quy trình đến mở rộng có căn cứ" loading="lazy">
+          <p class="insight-part">Phần 4/5</p>
+          <h3><a href="rag-pilot-checklist/">Cách chạy thử RAG trong công ty bạn: Hạn chế, danh sách kiểm tra và 5 câu hỏi cho nhà cung cấp</a></h3>
+          <p>Năm yếu tố: chất lượng dữ liệu, bảo mật, chi phí, đánh giá, quy trình. Lộ trình pilot thực tế, checklist và 5 câu hỏi cho nhà cung cấp trước khi ký.</p>
+          <p class="insight-meta">18 phút đọc · 28/12/2026</p>
+        </article>
+        <article class="insight-card">
+          <img src="../assets/insights/final_article_05_vi_fig1.png" alt="KINESIS RAG: từ tài liệu thực đến câu trả lời có thể kiểm chứng" loading="lazy">
+          <p class="insight-part">Phần 5/5</p>
+          <h3><a href="kinesis-rag-implementation/">KINESIS RAG: Hệ thống RAG vận hành ra sao trong thực tế</a></h3>
+          <p>Hệ thống RAG tại chỗ: kho tài liệu đa ngôn ngữ, tìm kiếm ba lớp, xử lý sơ bộ tự động, câu trả lời có trích dẫn. Xem KINESIS RAG.</p>
+          <p class="insight-meta">11 phút đọc · 28/12/2026</p>
+        </article>      </div>
+      <!-- ADD NEW ARTICLE CARD BELOW THIS LINE -->
+      <p class="insights-start"><a class="btn btn-primary" href="document-chaos-cost-smb/">Bắt đầu từ Phần 1 →</a></p>
+      <p class="insights-cta"><a href="../#contact">Yêu cầu Tư vấn</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand brand-footer" href="../">
+        <img class="brand-logo brand-logo-footer" src="../assets/logo-lockup-light.png" alt="KINESIS" width="140" height="24">
+      </a>
+      <p class="footer-links"><a href="./">Bài viết</a></p>
+      <p class="footer-legal">CÔNG TY TNHH KINESIS · MST 0317474288 · Số 3, Nguyễn Cơ Thạch, An Khánh, TP. Hồ Chí Minh</p>
+      <p class="footer-rights">© 2026 KINESIS. Tất cả quyền được bảo lưu.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var t = document.querySelector('.nav-toggle');
+      var m = document.getElementById('mobile-menu');
+      t.addEventListener('click', function () {
+        m.hidden = !m.hidden;
+        t.setAttribute('aria-expanded', String(!m.hidden));
+      });
+      m.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { m.hidden = true; });
+      });
+      document.querySelectorAll('.lang-btn[data-href]').forEach(function (b) {
+        b.addEventListener('click', function () { window.location.href = b.getAttribute('data-href'); });
+      });
+    })();
+  </script>
+</body>
+</html>

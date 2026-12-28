@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KINESIS RAG: Hệ thống RAG vận hành ra sao trong thực tế</title>
+  <meta name="description" content="Hệ thống RAG tại chỗ: kho tài liệu đa ngôn ngữ, tìm kiếm ba lớp, xử lý sơ bộ tự động, câu trả lời có trích dẫn. Xem KINESIS RAG.">
+  <link rel="canonical" href="https://www.kinesis.company/insights/kinesis-rag-implementation/">
+  <link rel="alternate" hreflang="vi" href="https://www.kinesis.company/insights/kinesis-rag-implementation/">
+  <link rel="alternate" hreflang="en" href="https://www.kinesis.company/en/insights/kinesis-rag-implementation/">
+  <link rel="alternate" hreflang="ru" href="https://www.kinesis.company/ru/insights/kinesis-rag-implementation/">
+  <link rel="alternate" hreflang="x-default" href="https://www.kinesis.company/insights/kinesis-rag-implementation/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KINESIS">
+  <meta property="og:title" content="KINESIS RAG: Hệ thống RAG vận hành ra sao trong thực tế">
+  <meta property="og:description" content="Hệ thống RAG tại chỗ: kho tài liệu đa ngôn ngữ, tìm kiếm ba lớp, xử lý sơ bộ tự động, câu trả lời có trích dẫn. Xem KINESIS RAG.">
+  <meta property="og:url" content="https://www.kinesis.company/insights/kinesis-rag-implementation/">
+  <meta property="og:image" content="https://www.kinesis.company/assets/insights/final_article_05_vi_fig1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f6f4">
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="../../">
+        <img class="brand-logo" src="../../assets/logo-lockup.png" alt="KINESIS" width="168" height="32">
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../../#product">Sản phẩm</a></li>
+        <li><a href="../../#how">Cách hoạt động</a></li>
+        <li><a href="../../#for">Dành cho ai</a></li>
+        <li><a href="../../#faq">Câu hỏi</a></li>
+        <li><a href="../" class="is-current">Bài viết</a></li>
+        <li><a href="../../#about">Về chúng tôi</a></li>
+        <li><a href="../../#contact">Liên hệ</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-href="https://www.kinesis.company/insights/kinesis-rag-implementation/">VI</button>
+          <button type="button" class="lang-btn" data-href="https://www.kinesis.company/en/insights/kinesis-rag-implementation/">EN</button>
+          <button type="button" class="lang-btn" data-href="https://www.kinesis.company/ru/insights/kinesis-rag-implementation/">RU</button>
+        </div>
+        <a class="btn btn-primary nav-cta" href="../../#contact">Yêu cầu Tư vấn</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul>
+        <li><a href="../../#product">Sản phẩm</a></li>
+        <li><a href="../../#how">Cách hoạt động</a></li>
+        <li><a href="../../#for">Dành cho ai</a></li>
+        <li><a href="../../#faq">Câu hỏi</a></li>
+        <li><a href="../">Bài viết</a></li>
+        <li><a href="../../#about">Về chúng tôi</a></li>
+        <li><a href="../../#contact">Liên hệ</a></li>
+        <li><a class="btn btn-primary" href="../../#contact">Yêu cầu Tư vấn</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section article-section">
+      <div class="article-wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../">Trang chủ</a><span aria-hidden="true"> → </span><a href="../">Bài viết</a><span aria-hidden="true"> → </span><span>Phần 5/5</span>
+        </nav>
+        
+        <p class="byline">28/12/2026 · 11 phút đọc · Phần 5/5</p>
+        <h1>KINESIS RAG: Hệ thống RAG vận hành ra sao trong thực tế</h1>
+<blockquote>Công ty chúng tôi xây dựng các hệ thống thông minh phục vụ quản lý tài liệu doanh nghiệp và tự động hóa quy trình làm việc. Bài viết này mang tính cung cấp thông tin, dựa trên các nguồn công khai. Mọi thông tin và nguồn dẫn được nêu đều đã được kiểm chứng thủ công.</blockquote>
+<h2>Những điểm chính</h2>
+<ul><li>KINESIS RAG là một ví dụ triển khai thực tế cho phương pháp đã trình bày trong các phần trước: từ kiểm kê tệp và nhận dạng cho đến tìm kiếm và tạo câu trả lời kèm liên kết tới nguồn.</li><li>Hệ thống được triển khai hoàn toàn trên thiết bị của khách hàng: tài liệu, truy vấn và kết quả xử lý không rời khỏi hạ tầng của công ty.</li><li>Hỗ trợ kho tài liệu đa ngôn ngữ (tiếng Việt, tiếng Anh, tiếng Nga và các ngôn ngữ khác) với ba lớp tìm kiếm: văn bản gốc, lớp tìm kiếm tiếng Anh và lớp tìm kiếm tiếng Việt.</li><li>Xử lý sơ bộ tài liệu tự động: căn chỉnh bản quét, phân loại trang, tái tạo bảng biểu, nhận dạng chữ ký và con dấu.</li><li>Tìm kiếm kết hợp nhiều cơ chế: truy vấn SQL trên dữ liệu có cấu trúc, tìm kiếm ngữ nghĩa và tìm kiếm theo từ khóa.</li></ul>
+<h2>Ví dụ thực tế: triển khai của chúng tôi</h2>
+<p>Trong triển khai của chúng tôi — KINESIS RAG, một hệ thống tìm kiếm thông minh và làm việc với tài liệu doanh nghiệp — cùng một cách tiếp cận đã mô tả ở Phần 2 được áp dụng. Hệ thống được triển khai hoàn toàn trên thiết bị của khách hàng và được thiết kế cho các tài liệu thực tế: bản quét, tệp số, bảng biểu, hình ảnh, chữ ký và con dấu. Hệ thống được xây dựng cho kho tài liệu đa ngôn ngữ, bao gồm tài liệu bằng tiếng Việt, tiếng Anh, tiếng Nga và các ngôn ngữ khác.</p>
+<p>Để tổ chức tìm kiếm, một biểu diễn dữ liệu ba lớp được sử dụng: văn bản gốc được bảo toàn theo ngôn ngữ gốc, trong khi các biểu diễn tìm kiếm bổ sung được xây dựng bằng tiếng Anh và tiếng Việt. Như vậy, việc tìm kiếm diễn ra qua hai lớp ngôn ngữ chính — EN và VN — trong khi nội dung gốc của tài liệu không bị mất. Điều này đặc biệt thuận tiện cho các công ty tại Việt Nam làm việc với khách hàng, đối tác hoặc nhân viên nước ngoài và sử dụng tài liệu bằng nhiều ngôn ngữ.</p>
+<p>Một trong những ưu điểm chính của cách tiếp cận này là dữ liệu doanh nghiệp không bao giờ rời khỏi hạ tầng của khách hàng. Việc xử lý tài liệu, chuẩn bị cơ sở tìm kiếm và tạo câu trả lời đều diễn ra cục bộ, không cần phải liên hệ với các nhà cung cấp AI bên ngoài hay sử dụng API đám mây. Điều này cho phép duy trì kiểm soát thông tin và tránh các chi phí biến đổi cho mỗi tài liệu hoặc truy vấn riêng lẻ. Hệ thống sử dụng các container Docker để khởi chạy và quản lý các mô hình AI và dịch vụ, và quá trình xử lý có thể được phân bổ trên nhiều GPU.</p>
+<p>Chúng tôi coi "thực tế giấy tờ" (đã mô tả ở Phần 1) không phải là một trường hợp ngoại lệ mà là một giới hạn nền tảng phải được tính đến khi thiết kế hệ thống. Vì vậy, không chỉ việc tạo câu trả lời mà cả xử lý sơ bộ tài liệu tự động cũng được chú ý đặc biệt. Ví dụ, trước khi nhận dạng, hệ thống có thể tự động căn chỉnh các trang quét và ảnh chụp: sửa độ nghiêng nhỏ, xoay trang nếu nó bị quét nghiêng ngang hoặc lộn ngược. Điều này giúp tránh các lỗi xảy ra khi OCR phải làm việc với ảnh bị định hướng sai.</p>
+<p>Với các tài liệu hỗn hợp, phân loại trang sơ bộ được sử dụng: hệ thống xác định loại nội dung đang xử lý và chuyển nó đến giai đoạn xử lý phù hợp. Các trang có văn bản và cấu trúc tài liệu được xử lý bằng OCR, còn hình ảnh và tài liệu đồ họa được xử lý bằng các mô hình Vision-Language. Điều này đặc biệt hữu ích cho các tệp mà văn bản thông thường xen lẫn với hình ảnh, sơ đồ, banner hoặc các yếu tố trực quan khác. Hệ thống cũng nhận dạng chữ ký và con dấu, và khi có chữ ký số, hệ thống kiểm tra riêng và ưu tiên kết quả đó hơn nhận dạng trực quan.</p>
+<p>Một nhiệm vụ riêng là làm việc với bảng biểu. Trong các bản quét thông thường, chúng thường biến thành một tập hợp các dòng và con số, làm mất đi cấu trúc gốc. KINESIS sử dụng một mô-đun chuyên dụng để tái tạo các bảng phức tạp theo tọa độ của các phần tử đã nhận dạng, bao gồm cả các ô được gộp. Văn bản của mỗi ô được xử lý với kiểm tra độ tin cậy của nhận dạng: nếu nội dung không thể đọc đáng tin cậy, nó được đánh dấu là không đọc được chứ không bị thay thế bằng giá trị phỏng đoán.</p>
+<p>Quá trình tìm kiếm cũng không được xây dựng quanh một phương pháp phổ quát duy nhất mà quanh nhiều cơ chế bổ trợ lẫn nhau. Trước tiên, một mô hình ngôn ngữ nhỏ phân tích truy vấn và trích xuất từ đó các điều kiện có cấu trúc: loại tài liệu, tổ chức và con người, ngày tháng, trạng thái chữ ký, số tiền và đơn vị tiền tệ, cùng các tham số khác. Sau đó, SQLite được sử dụng để lọc nhanh tài liệu theo các điều kiện này và tìm kiếm chính xác trên siêu dữ liệu đã trích xuất. Ví dụ, nếu cần tìm số tiền của một hợp đồng cụ thể hoặc chọn các hóa đơn trong một khoảng thời gian nhất định, không cần phải thực hiện tìm kiếm ngữ nghĩa trên toàn bộ kho lưu trữ mỗi lần.</p>
+<p>Sau khi phân tích truy vấn sơ bộ, hệ thống sử dụng SQL để tìm kiếm trên dữ liệu có cấu trúc được trích xuất trong quá trình xử lý tài liệu. Điều này cho phép lấy các giá trị cụ thể trực tiếp từ cơ sở dữ liệu: ví dụ, số tiền và đơn vị tiền tệ của hợp đồng, ngày tháng, tên công ty, số hiệu và mã định danh. SQL cũng cho phép thực hiện các truy vấn chính xác theo điều kiện cho trước — ví dụ, tìm hóa đơn trong một khoảng thời gian nhất định hoặc hợp đồng với một trạng thái chữ ký nhất định. Như vậy, dữ liệu có cấu trúc không chỉ là công cụ lọc mà còn là một nguồn thông tin độc lập cho việc hình thành câu trả lời.</p>
+<p>Song song, hai cơ chế tìm kiếm khác cũng chạy. Thứ nhất — tìm kiếm ngữ nghĩa trên các bản tóm tắt ngắn của tài liệu, giúp tìm thông tin cần thiết ngay cả khi cách diễn đạt truy vấn khác với văn bản gốc. Thứ hai — tìm kiếm theo từ khóa. Trong hệ thống của chúng tôi, từ khóa được chọn có tính đến nội dung và ý nghĩa của tài liệu, chứ không chỉ theo tần suất xuất hiện trong văn bản. Điều này giúp tìm tài liệu theo các thuật ngữ và cách diễn đạt quan trọng mà có thể không dễ thấy trong tìm kiếm từ ngữ thông thường.</p>
+<p>Kết quả của truy vấn SQL và cả hai cơ chế tìm kiếm được hợp nhất thành một danh sách tài liệu phù hợp. Sau đó, các đoạn trích cần thiết được trích xuất từ những tài liệu liên quan nhất, và cùng với dữ liệu có cấu trúc, chúng được dùng để hình thành câu trả lời. Cách tiếp cận này cho phép kết hợp độ chính xác trên các giá trị cụ thể, tìm kiếm ngữ nghĩa và tìm kiếm theo từ khóa.</p>
+<p>Kết quả là hệ thống có thể xử lý hiệu quả cả các truy vấn điểm ("số tiền của hợp đồng này là bao nhiêu?") lẫn các câu hỏi đòi hỏi hiểu nội dung tài liệu ("tìm các hợp đồng có điều khoản gia hạn"), sử dụng nguồn thông tin phù hợp nhất cho từng loại truy vấn.</p>
+<p>Khi làm việc với tài liệu dài, hệ thống không dừng ở việc phân tích các trang đầu hay một đoạn ban đầu. Tài liệu được xử lý theo các phần tuần tự, sau đó thông tin đã trích xuất và các bản tóm tắt ngắn được hợp nhất thành một mô tả duy nhất của toàn bộ tệp. Kết quả là cơ sở tìm kiếm lưu không chỉ thông tin về phần đầu của tài liệu mà cả nội dung của nó nói chung. Điều này làm tăng khả năng tìm thấy các điều khoản, số tiền hoặc thông tin cần thiết khác ngay cả khi chúng nằm xa phần đầu của một tài liệu nhiều trang.</p>
+<p>Mỗi câu trả lời đều chứa liên kết tới tệp gốc và đoạn trích cụ thể mà thông tin được lấy từ đó. Điều này cho phép người dùng truy vết nguồn gốc của kết quả và tự mình kiểm chứng theo bản gốc. Đối với hợp đồng, tài liệu tài chính và thông tin khác đòi hỏi độ chính xác, khả năng truy vết này là rất quan trọng: người dùng nhận được không chỉ là một khẳng định của mô hình ngôn ngữ mà là một câu trả lời có chỉ rõ cơ sở tài liệu của nó.</p>
+<p>Làm việc với kho lưu trữ cũng được tự động hóa. Khi quét lại các thư mục, hệ thống phát hiện các tệp mới, đã thay đổi và bị mất, xác định bản trùng lặp và loại trừ việc xử lý lại các tài liệu giống hệt nhau. Chỉ các tài liệu mới hoặc đã thay đổi được thêm vào cơ sở tìm kiếm, vì vậy khi cập nhật kho lưu trữ không cần phải xử lý lại toàn bộ nội dung mỗi lần. Nếu một tệp không thể xử lý, nó tự động được đưa trở lại hàng đợi để thử lại trong lần chạy tiếp theo. Điều này giúp duy trì cơ sở tìm kiếm luôn cập nhật và giảm khối lượng xử lý không cần thiết.</p>
+<p>Kết quả là không chỉ là một giao diện trò chuyện trên nền mô hình ngôn ngữ mà là một hệ thống hoàn chỉnh để làm việc với tài liệu doanh nghiệp: từ kiểm kê tệp, nhận dạng và trích xuất dữ liệu có cấu trúc cho đến tổ chức cơ sở tìm kiếm, trích xuất thông tin liên quan và hình thành câu trả lời kèm chỉ dẫn nguồn.</p>
+<p>Đồng thời, chúng tôi không coi RAG là giải pháp vạn năng cho mọi quy trình doanh nghiệp. Nhiệm vụ chính của nó là làm cho tài liệu hiện có trở nên dễ tiếp cận, có cấu trúc và thuận tiện cho việc tìm kiếm và xử lý. Với nhiều công ty, điều này thôi đã có thể mang lại kết quả thực tế đáng kể mà không cần triển khai các kiến trúc dạng tác nhân phức tạp hoặc thay đổi hoàn toàn các quy trình làm việc hiện có.</p>
+<figure><img src="../../assets/insights/final_article_05_vi_fig1.png" alt="KINESIS RAG: từ tài liệu thực đến câu trả lời có thể kiểm chứng" loading="lazy"><figcaption>KINESIS RAG: từ tài liệu thực đến câu trả lời có thể kiểm chứng</figcaption></figure>
+<h2>Bước tiếp theo</h2>
+<p>Nếu phần mô tả thực tế văn phòng ở Phần 1 có vẻ quá chính xác (và khó chịu) đối với bạn, thì bước tiếp theo đơn giản hơn bạn tưởng: hãy bắt đầu với một quy trình làm việc và một tập hợp nhỏ tài liệu thực tế.</p>
+<p>Bạn muốn đánh giá liệu một hệ thống RAG có phù hợp với quy trình làm việc với tài liệu của bạn hay không? Hãy liên hệ với chúng tôi để được đánh giá ngắn: hãy cho chúng tôi biết công việc với tài liệu của bạn được tổ chức như thế nào, và chúng tôi sẽ đề xuất một phương án triển khai và dự án thử nghiệm thực tế.</p>
+<p>Việc này không kèm theo bất kỳ nghĩa vụ nào. Mục tiêu là xác định những bài toán nào thực sự có thể giải quyết bằng RAG, bạn có thể mong đợi kết quả gì và sẽ cần những nguồn lực nào.</p>
+        <nav class="part-nav" aria-label="Series navigation">
+          <a href="../rag-pilot-checklist/">← Phần 4</a>
+          <span></span>
+          <a class="series-restart" href="../document-chaos-cost-smb/">Đọc lại series từ Phần 1 →</a>        </nav>
+        <p class="back-to-hub"><a href="../">← Về trang Bài viết</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand brand-footer" href="../../">
+        <img class="brand-logo brand-logo-footer" src="../../assets/logo-lockup-light.png" alt="KINESIS" width="140" height="24">
+      </a>
+      <p class="footer-links"><a href="../">Bài viết</a></p>
+      <p class="footer-legal">CÔNG TY TNHH KINESIS · MST 0317474288 · Số 3, Nguyễn Cơ Thạch, An Khánh, TP. Hồ Chí Minh</p>
+      <p class="footer-rights">© 2026 KINESIS. Tất cả quyền được bảo lưu.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var t = document.querySelector('.nav-toggle');
+      var m = document.getElementById('mobile-menu');
+      t.addEventListener('click', function () {
+        m.hidden = !m.hidden;
+        t.setAttribute('aria-expanded', String(!m.hidden));
+      });
+      m.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { m.hidden = true; });
+      });
+      document.querySelectorAll('.lang-btn[data-href]').forEach(function (b) {
+        b.addEventListener('click', function () { window.location.href = b.getAttribute('data-href'); });
+      });
+    })();
+  </script>
+</body>
+</html>

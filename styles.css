@@ -125,7 +125,7 @@ button { font: inherit; cursor: pointer; }
   min-height: 68px;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1rem; /* tightened with .nav-links so the 7-item row + full logo fit */
 }
 .brand {
   display: inline-flex;
@@ -136,6 +136,7 @@ button { font: inherit; cursor: pointer; }
   font-weight: 800;
   font-size: 1.05rem;
   letter-spacing: 0.14em;
+  flex: none; /* logo must never be squeezed by the nav row */
 }
 .brand-mark { flex: none; }
 .brand-logo { height: 30px; width: auto; display: block; flex: none; }
@@ -143,12 +144,12 @@ button { font: inherit; cursor: pointer; }
 .brand-logo-footer { height: 18px; }
 .nav-links {
   display: flex;
-  gap: 1.55rem;
+  gap: 1rem; /* 7-item nav (Insights added) — tightened so the full logo never gets squeezed */
   margin-left: auto;
 }
 .nav-links a {
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--ink-soft);
   padding: 0.4rem 0;
@@ -269,13 +270,6 @@ button { font: inherit; cursor: pointer; }
   margin: 1rem 0 1.2rem;
 }
 .title-accent {
-  /*Makes margins and line-heights work properly on a span */
-  display: inline-block;   
-  /*Pulls the text UP closer to the main title (adjust the -0.5rem as needed) */
-  margin-top: 0.5rem;   
-  /*Reduces the spacing BETWEEN the lines if this text wraps to a second line */
-  line-height: 1.15;
-  font-size: 0.5em; /* Makes it 15% smaller than the main title */
   background: linear-gradient(92deg, #1c1c24 0%, #7a4a12 48%, var(--accent) 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -856,8 +850,9 @@ a.qr-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px;
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .footer-legal { margin-left: 0; }
 }
-@media (max-width: 1119px) {
-  /* the full nav needs ~1100px (longest labels + CTA), so below that the hamburger takes over */
+@media (max-width: 1179px) {
+  /* the full 7-item nav needs ~1050px of content (widest labels + full logo),
+     so below that the hamburger takes over */
   .nav-links, .nav-cta { display: none; }
   .nav-toggle { display: grid; }
 }
@@ -902,4 +897,57 @@ a.qr-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px;
   .mini-node { animation: none; opacity: 1; }
   .mini-core, .status-progress i, .caret { animation: none; }
   .feature, .btn { transition: none; }
+}
+
+/* ---------- Insights (hub + article pages) ---------- */
+.insights-section .sec-intro { max-width: 640px; margin: 0.8rem auto 0; color: var(--ink-soft); font-size: 1.02rem; }
+.insights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 2.4rem; }
+.insight-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.3rem 1.4rem; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); }
+.insight-card img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--hairline); margin-bottom: 1rem; }
+.insight-part { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 0.45rem; }
+.insight-card h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.16rem; line-height: 1.3; margin: 0 0 0.55rem; }
+.insight-card h3 a { color: var(--ink); text-decoration: none; }
+.insight-card h3 a:hover { color: var(--accent-deep); }
+.insight-card p { font-size: 0.9rem; line-height: 1.55; color: var(--ink-soft); margin: 0 0 0.9rem; }
+.insight-card .insight-meta { margin-top: auto; margin-bottom: 0; font-size: 0.78rem; color: var(--muted); }
+.insights-start { margin-top: 2.2rem; margin-bottom: 0.6rem; }
+.insights-cta { font-size: 0.9rem; color: var(--ink-soft); }
+.insights-cta a { color: var(--accent-deep); text-decoration: none; }
+
+/* Article pages */
+.article-section { padding-top: 3.2rem; }
+.article-wrap { max-width: 47rem; margin: 0 auto; }
+.breadcrumb { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.6rem; }
+.breadcrumb a { color: var(--muted); text-decoration: none; }
+.breadcrumb a:hover { color: var(--accent-deep); }
+.article-wrap h1 { font-family: var(--font-display); font-weight: 800; font-size: 2rem; line-height: 1.2; margin: 0 0 0.7rem; }
+.byline { font-size: 0.85rem; color: var(--muted); margin: 0 0 1.8rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--hairline); }
+.article-wrap h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; margin: 2.4rem 0 0.9rem; }
+.article-wrap h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; margin: 1.8rem 0 0.7rem; }
+.article-wrap p { font-size: 1rem; line-height: 1.75; color: var(--ink-soft); margin: 0 0 1.1rem; }
+.article-wrap ul { margin: 0 0 1.2rem; padding-left: 1.3rem; }
+.article-wrap li { font-size: 0.97rem; line-height: 1.65; color: var(--ink-soft); margin-bottom: 0.45rem; }
+.article-wrap a { color: var(--accent-deep); }
+.article-wrap blockquote { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 0.9rem 1.2rem; border-radius: 0 10px 10px 0; margin: 0 0 1.4rem; font-size: 0.9rem; line-height: 1.6; color: var(--ink-soft); }
+.takeaways { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.5rem 1.4rem; margin: 1.6rem 0; box-shadow: var(--shadow-sm); }
+.takeaways h2 { font-size: 1.1rem; margin: 0 0 0.8rem; }
+.article-wrap figure { margin: 1.9rem 0; text-align: center; }
+.article-wrap figure img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-sm); }
+.article-wrap figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.55rem; }
+.table-wrap { overflow-x: auto; margin: 1.4rem 0; border: 1px solid var(--line); border-radius: 12px; }
+.article-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 560px; }
+.article-table th, .article-table td { border-bottom: 1px solid var(--hairline); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; line-height: 1.5; }
+.article-table thead th { background: var(--paper-2); font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--line); }
+.article-table tbody tr:last-child td { border-bottom: none; }
+.part-nav { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; margin: 2.4rem 0 0.4rem; font-size: 0.9rem; }
+.part-nav a { color: var(--accent-deep); text-decoration: none; }
+.back-to-hub { font-size: 0.85rem; margin: 0.4rem 0 0; }
+.back-to-hub a { color: var(--muted); text-decoration: none; }
+.footer-links { margin: 0.6rem 0 0; font-size: 0.85rem; }
+.footer-links a { color: var(--on-dark-soft); text-decoration: none; }
+.footer-links a:hover { color: var(--on-dark); }
+.nav-links a.is-current { color: var(--accent-deep); }
+@media (max-width: 560px) {
+  .article-wrap h1 { font-size: 1.6rem; }
+  .part-nav { flex-direction: column; gap: 0.3rem; }
 }

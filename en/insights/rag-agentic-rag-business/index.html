@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG and Agentic RAG for Business: What They Solve</title>
+  <meta name="description" content="RAG answers from your own files with checkable citations. What it adds, what it does not fix, and when multi-step Agentic RAG is worth the 3.6× cost.">
+  <link rel="canonical" href="https://www.kinesis.company/en/insights/rag-agentic-rag-business/">
+  <link rel="alternate" hreflang="vi" href="https://www.kinesis.company/insights/rag-agentic-rag-business/">
+  <link rel="alternate" hreflang="en" href="https://www.kinesis.company/en/insights/rag-agentic-rag-business/">
+  <link rel="alternate" hreflang="ru" href="https://www.kinesis.company/ru/insights/rag-agentic-rag-business/">
+  <link rel="alternate" hreflang="x-default" href="https://www.kinesis.company/insights/rag-agentic-rag-business/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KINESIS">
+  <meta property="og:title" content="RAG and Agentic RAG for Business: What They Solve">
+  <meta property="og:description" content="RAG answers from your own files with checkable citations. What it adds, what it does not fix, and when multi-step Agentic RAG is worth the 3.6× cost.">
+  <meta property="og:url" content="https://www.kinesis.company/en/insights/rag-agentic-rag-business/">
+  <meta property="og:image" content="https://www.kinesis.company/assets/insights/final_article_02_en_fig1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f6f4">
+
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="../../">
+        <img class="brand-logo" src="../../../assets/logo-lockup.png" alt="KINESIS" width="168" height="32">
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../../#product">Product</a></li>
+        <li><a href="../../#how">How it works</a></li>
+        <li><a href="../../#for">Who it's for</a></li>
+        <li><a href="../../#faq">FAQ</a></li>
+        <li><a href="../" class="is-current">Insights</a></li>
+        <li><a href="../../#about">About</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-href="https://www.kinesis.company/insights/rag-agentic-rag-business/">VI</button>
+          <button type="button" class="lang-btn is-active" data-href="https://www.kinesis.company/en/insights/rag-agentic-rag-business/">EN</button>
+          <button type="button" class="lang-btn" data-href="https://www.kinesis.company/ru/insights/rag-agentic-rag-business/">RU</button>
+        </div>
+        <a class="btn btn-primary nav-cta" href="../../#contact">Consultation</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul>
+        <li><a href="../../#product">Product</a></li>
+        <li><a href="../../#how">How it works</a></li>
+        <li><a href="../../#for">Who it's for</a></li>
+        <li><a href="../../#faq">FAQ</a></li>
+        <li><a href="../">Insights</a></li>
+        <li><a href="../../#about">About</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+        <li><a class="btn btn-primary" href="../../#contact">Consultation</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section article-section">
+      <div class="article-wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../">Home</a><span aria-hidden="true"> → </span><a href="../">Insights</a><span aria-hidden="true"> → </span><span>Part 2 of 5</span>
+        </nav>
+        
+        <p class="byline">28 Dec 2026 · 10 min read · Part 2 of 5</p>
+        <h1>RAG and Agentic RAG for Business: What They Solve</h1>
+<blockquote>Our company builds intelligent systems for business document management and workflow automation. This article is educational, based on publicly available sources. All the information provided and the links to sources have been manually verified.</blockquote>
+<div class="takeaways"><h2>Key takeaways</h2>
+<ul><li>RAG (retrieval-augmented generation) first searches your own files, then forms an answer with citations you can verify [C23].</li><li>Hybrid search and reranking (re-ranking) combine exact-phrase matching with semantic search [C23].</li><li>RAG does not fix poor-quality data or flawed workflows — it faithfully retrieves what is there, including all the existing mess [C08].</li><li>Agentic RAG performs multi-step actions (for example: extract → validate → route). Its cost can be up to 3.6× higher than basic RAG [C19].</li><li>Deploy agentic systems only where a specific workflow truly needs them — not as a default universal solution [C12].</li></ul>
+</div>
+<h2>What RAG adds — and what it does not fix</h2>
+<h3>Retrieval + grounding + citations from your own documents</h3>
+<p>RAG (retrieval-augmented generation) solves the information-access problem by supplementing the AI's knowledge with your own data [C22]. In plain terms, the process works like this: your documents — including scans — are read and split into separate passages. Each passage is converted into an embedding — a kind of digital fingerprint that lets the system measure how close passages are in meaning, even when they use different words. These "fingerprints" are stored in a vector database built specifically to find the passages most relevant to a given question. When a user asks a question, the system finds the matching passages, and the model forms an answer based exclusively on the retrieved data — indicating which document each piece of information came from.</p>
+<p>The original RAG paper (Lewis et al., NeurIPS 2020) states most clearly why this works: combining the model's parametric memory with dense-retrieval search achieved the best results on open-domain question answering, outperforming models that relied only on their own "memory" [C16].</p>
+<p>Two architecture aspects deserve special attention. First, hybrid search — combining keyword matching with semantic search. Today this is a standard feature of most search platforms (though its architecture may differ from vendor to vendor), not some exclusive option [C23]. This matters because a specific contract clause can be found by exact wording as well as by meaning. Second, reranking — an additional stage that orders the first-pass search results by relevance. Vendor documentation often describes it as one of the most effective optimization tools in a RAG pipeline: if first-stage retrieval targets maximum recall (coverage), reranking improves output precision [C27].</p>
+<p>There is also another interesting approach to building databases or "knowledge bases" (you may have heard the term "Second Brain"). When questions require semantic analysis across many documents at once, GraphRAG comes to the rescue. It builds a knowledge graph and creates generalized summaries of thematic groups (communities) within the document array. This is necessary because standard RAG often "struggles to connect the dots" across fragmented information and performs poorly on questions requiring a holistic analysis of the ENTIRE document collection [C25]. However, AI with long-context support — capable, together with RAG, of processing very large volumes of text within a single request — is a partial alternative rather than a full replacement for GraphRAG. According to a comparative study, long-context models often show better results on question answering than RAG, but RAG retains an advantage in dialogue scenarios and in general questions requiring exact concrete data. Thus, choosing between them is always a trade-off [C26]. It is also worth noting that building a Graph database requires more time and machine resources than RAG.</p>
+<figure><img src="../../../assets/insights/final_article_02_en_fig1.png" alt="How a RAG pipeline works: from documents to a cited answer" loading="lazy"><figcaption>How a RAG pipeline works: from documents to a cited answer</figcaption></figure>
+<h3>What this looks like in daily work</h3>
+<p>What does this mean in practice, say on an ordinary working Tuesday? After data is loaded and indexed, an employee can ask a question in natural language and receive a generated answer with links to sources or an analysis of multiple documents — with the ability to trace back to the source file. This is exactly what developer documentation typically describes: "Get grounded answers with links to sources… the system gathers evidence and forms an answer, supporting it with citations" [C23]. In reality, this changes the usual course of things: a question like "which contracts with supplier X expire this quarter, and what are their renewal terms?" stops being a reason for a three-day email thread — now it is enough to ask one question and get an answer with citations. The person asking does not need to know which folder, which system, or which colleague holds the information — they only need the ability to check the source file the system points to. It is this traceability that determines whether a team trusts a tool or simply ignores it: if an answer can be verified against the primary source in seconds, employees stop forwarding questions to each other and start directing them to the system. The dependency problem discussed in Part 1 changes character: knowledge is no longer concentrated in one person's head — it becomes part of a system anyone can query. The same approach — search and summarization across a vast document array — underlies the deployments mentioned in Part 3.</p>
+<h3>"Garbage in, garbage out"; the need to redesign processes; hallucinations minimized but not eliminated</h3>
+<p>Let's be frank: the same factors that make RAG an effective solution also define its limitations. All three aspects below are real, documented facts, not theoretical assumptions.</p>
+<p>First, data quality — what we called the "efficiency multiplier" in Part 1; this is where its mechanism lies. 38% of surveyed organizations face the problem of data that does not update [C08]. If data does not update, search results — however sophisticated — will reflect the state of affairs relevant only to last quarter. Second, processes. According to Gartner's December 2026 findings, many organizations get "stuck" at the pilot stage: "Many firms believe they have an AI problem when they actually have an operating model problem… they are trying to scale autonomous systems using processes originally designed for people" [C29]. A document system will not redesign your approval process — it will only faithfully automate the procedure you give it, with all its flaws included. Third, "hallucinations" (generating unreliable information). They can be minimized via grounding to verified sources, but cannot be completely eliminated [C17]. Sooner or later the system will produce an incorrect answer that sounds quite convincing — whether you want it to or not. That is why human verification and expertise are always required at every stage. AI as such does not replace your employees; it optimizes their work and multiplies their knowledge.</p>
+<h2>When basic RAG is not enough: Agentic RAG</h2>
+<p>Basic RAG answers questions. However, if we recall the contract section from Part 1, it becomes clear that the most labor-intensive aspects of working with contracts are not answers to questions, but sequences of actions: track the renewal date, extract the terms, check them against a checklist, route the draft document for approval, record the decision made. The answer to "what are the renewal terms?" is just one stage of this process. The remaining steps still require human participation. That gap is exactly what agentic RAG and some hybrid solutions exist to fill.</p>
+<h3>From answering questions to multi-step actions</h3>
+<p>In the agentic approach, the model plans a sequence of steps, using retrieval as just one of its tools: it extracts data from a contract, validates it against a checklist, sends the document for approval, updates the system of record, and marks the renewal date — while a human makes key decisions at certain stages. The basic components of such a system are described in the specialist literature: retrieval exposed as a callable tool; planning primitives; subagents; and evaluation criteria [C21]. In this article, the term "agentic" is used in exactly this sense: performing multi-step actions with the help of various tools, not simply a "chatbot with extra features". That is, we are already talking about a full-fledged system for processing various data.</p>
+<h3>When added complexity is justified — and when it is not</h3>
+<p>So when is it actually worth using an agent? The most thorough study we could find — a paper presented in the industry track of the ACL 2026 conference — demonstrates results that contradict the prevailing hype: "neither Enhanced nor Agentic RAG is universally superior" [C19]. In clearly defined subject areas with predictable user behavior, agentic RAG handles intent interpretation excellently; however, in broader or "noisier" domains, a well-optimized system with fixed query-processing routes proves more reliable [C19]. The cost difference is quite natural: agentic RAG costs up to 3.6× more because of additional reasoning stages and repeated tool calls. At the same time, a properly configured basic RAG can not only match agentic RAG in effectiveness but even exceed it, while remaining a more economical solution [C19]. Gartner's recommendations align with the research findings: use AI agents where decision-making is needed, automation for routine workflows, and assistants for simple information retrieval. At the same time, "many use cases positioned as agentic today don't require agentic implementations" [C12]. Given the risks, one should approach vendor presentations critically when they bet on "agentic" technologies: more than 40% of agentic AI projects are predicted to be canceled by the end of 2027 due to rising costs, unclear business value, or inadequate risk controls [C12]. In addition, by 2028, 70% of companies are expected to abandon agentic AI solutions because they will end up "trapped by soaring costs and unable to evolve it on their own" [C13]. Simply put: AI with agents is a tool for workflows requiring active actions, and it is not cheap (as a rule, it is a customized solution requiring more time to develop). Acquire it only for tasks where it is truly necessary, not as a default universal solution.</p>
+<h2>References</h2>
+<ul><li>[C08] ChapsVision/Argonos, State of Enterprise Agentic AI in 2026 (vendor-produced) — <a href="https://www.argonos.com/white-paper/the-state-of-enterprise-agentic-ai-in-2026/">https://www.argonos.com/white-paper/the-state-of-enterprise-agentic-ai-in-2026/</a></li><li>[C12] Gartner press release (Jun 25, 2025): over 40% of agentic AI projects predicted to be canceled by end of 2027 — <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027</a></li><li>[C13] Gartner press release (Sep 29, 2026): 70% of enterprises predicted to abandon vendor-built agentic AI by 2028 — <a href="https://www.gartner.com/en/newsroom/press-releases/2026-09-29-gartner-predicts-70-percent-of-enterprises-will-abandon-agentic-ai-built-by-vendor-forward-deployed-engineering-by-2028">https://www.gartner.com/en/newsroom/press-releases/2026-09-29-gartner-predicts-70-percent-of-enterprises-will-abandon-agentic-ai-built-by-vendor-forward-deployed-engineering-by-2028</a></li><li>[C16] Lewis et al., "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks" (NeurIPS 2020; arXiv:2005.11401) — <a href="https://arxiv.org/abs/2005.11401">https://arxiv.org/abs/2005.11401</a></li><li>[C17] RAG survey: hallucination and grounding in retrieval-augmented systems (arXiv:2311.05232) — <a href="https://arxiv.org/abs/2311.05232">https://arxiv.org/abs/2311.05232</a></li><li>[C19] ACL 2026 industry track: Enhanced vs Agentic RAG comparison (cost up to 3.6×; neither universally superior) — <a href="https://aclanthology.org/2026.acl-industry.5/">https://aclanthology.org/2026.acl-industry.5/</a></li><li>[C21] LangChain documentation, DeepAgents RAG guide — <a href="https://docs.langchain.com/oss/python/deepagents/rag">https://docs.langchain.com/oss/python/deepagents/rag</a></li><li>[C22] LlamaIndex documentation, "Understanding RAG" — <a href="https://developers.llamaindex.ai/python/framework/understanding/rag/">https://developers.llamaindex.ai/python/framework/understanding/rag/</a></li><li>[C23] Pinecone documentation (hybrid search, reranking, cited answers) — <a href="https://docs.pinecone.io/home">https://docs.pinecone.io/home</a></li><li>[C25] Microsoft GraphRAG documentation — <a href="https://microsoft.github.io/graphrag/">https://microsoft.github.io/graphrag/</a></li><li>[C26] Long-context vs RAG evaluation study (arXiv:2501.01880) — <a href="https://arxiv.org/abs/2501.01880">https://arxiv.org/abs/2501.01880</a></li><li>[C27] LlamaIndex documentation, rerankers module guide — <a href="https://developers.llamaindex.ai/python/framework/module_guides/models/rerankers/">https://developers.llamaindex.ai/python/framework/module_guides/models/rerankers/</a></li><li>[C29] Gartner press release (Dec 9, 2026): 35% of organizations locked in the AI pilot phase (298 I&amp;O leaders) — <a href="https://www.gartner.com/en/newsroom/press-releases/2026-12-09-gartner-says-35-percent-of-organizations-remain-locked-in-the-ai-pilot-phase">https://www.gartner.com/en/newsroom/press-releases/2026-12-09-gartner-says-35-percent-of-organizations-remain-locked-in-the-ai-pilot-phase</a></li></ul>
+        <nav class="part-nav" aria-label="Series navigation">
+          <a href="../document-chaos-cost-smb/">← Part 1</a>
+          <a href="../rag-evidence-case-studies/">Part 3 →</a>        </nav>
+        <p class="back-to-hub"><a href="../">← Back to Insights</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand brand-footer" href="../../">
+        <img class="brand-logo brand-logo-footer" src="../../../assets/logo-lockup-light.png" alt="KINESIS" width="140" height="24">
+      </a>
+      <p class="footer-links"><a href="../">Insights</a></p>
+      <p class="footer-legal">CÔNG TY TNHH KINESIS · Tax code 0317474288 · No. 3, Nguyen Co Thach St., An Khanh Ward, Ho Chi Minh City</p>
+      <p class="footer-rights">© 2026 KINESIS. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var t = document.querySelector('.nav-toggle');
+      var m = document.getElementById('mobile-menu');
+      t.addEventListener('click', function () {
+        m.hidden = !m.hidden;
+        t.setAttribute('aria-expanded', String(!m.hidden));
+      });
+      m.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { m.hidden = true; });
+      });
+      document.querySelectorAll('.lang-btn[data-href]').forEach(function (b) {
+        b.addEventListener('click', function () { window.location.href = b.getAttribute('data-href'); });
+      });
+    })();
+  </script>
+</body>
+</html>

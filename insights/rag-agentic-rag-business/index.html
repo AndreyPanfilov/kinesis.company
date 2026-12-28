@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG và Agentic RAG cho doanh nghiệp: giải quyết được gì</title>
+  <meta name="description" content="RAG trả lời từ chính file của bạn với trích dẫn kiểm tra được. Điều nó bổ sung, điều nó không sửa, và khi hành động nhiều bước của Agentic RAG đáng giá 3,6×.">
+  <link rel="canonical" href="https://www.kinesis.company/insights/rag-agentic-rag-business/">
+  <link rel="alternate" hreflang="vi" href="https://www.kinesis.company/insights/rag-agentic-rag-business/">
+  <link rel="alternate" hreflang="en" href="https://www.kinesis.company/en/insights/rag-agentic-rag-business/">
+  <link rel="alternate" hreflang="ru" href="https://www.kinesis.company/ru/insights/rag-agentic-rag-business/">
+  <link rel="alternate" hreflang="x-default" href="https://www.kinesis.company/insights/rag-agentic-rag-business/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KINESIS">
+  <meta property="og:title" content="RAG và Agentic RAG cho doanh nghiệp: giải quyết được gì">
+  <meta property="og:description" content="RAG trả lời từ chính file của bạn với trích dẫn kiểm tra được. Điều nó bổ sung, điều nó không sửa, và khi hành động nhiều bước của Agentic RAG đáng giá 3,6×.">
+  <meta property="og:url" content="https://www.kinesis.company/insights/rag-agentic-rag-business/">
+  <meta property="og:image" content="https://www.kinesis.company/assets/insights/final_article_02_vi_fig1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f6f4">
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="../../">
+        <img class="brand-logo" src="../../assets/logo-lockup.png" alt="KINESIS" width="168" height="32">
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../../#product">Sản phẩm</a></li>
+        <li><a href="../../#how">Cách hoạt động</a></li>
+        <li><a href="../../#for">Dành cho ai</a></li>
+        <li><a href="../../#faq">Câu hỏi</a></li>
+        <li><a href="../" class="is-current">Bài viết</a></li>
+        <li><a href="../../#about">Về chúng tôi</a></li>
+        <li><a href="../../#contact">Liên hệ</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-href="https://www.kinesis.company/insights/rag-agentic-rag-business/">VI</button>
+          <button type="button" class="lang-btn" data-href="https://www.kinesis.company/en/insights/rag-agentic-rag-business/">EN</button>
+          <button type="button" class="lang-btn" data-href="https://www.kinesis.company/ru/insights/rag-agentic-rag-business/">RU</button>
+        </div>
+        <a class="btn btn-primary nav-cta" href="../../#contact">Yêu cầu Tư vấn</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul>
+        <li><a href="../../#product">Sản phẩm</a></li>
+        <li><a href="../../#how">Cách hoạt động</a></li>
+        <li><a href="../../#for">Dành cho ai</a></li>
+        <li><a href="../../#faq">Câu hỏi</a></li>
+        <li><a href="../">Bài viết</a></li>
+        <li><a href="../../#about">Về chúng tôi</a></li>
+        <li><a href="../../#contact">Liên hệ</a></li>
+        <li><a class="btn btn-primary" href="../../#contact">Yêu cầu Tư vấn</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section article-section">
+      <div class="article-wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../">Trang chủ</a><span aria-hidden="true"> → </span><a href="../">Bài viết</a><span aria-hidden="true"> → </span><span>Phần 2/5</span>
+        </nav>
+        
+        <p class="byline">28/12/2026 · 15 phút đọc · Phần 2/5</p>
+        <h1>RAG và Agentic RAG cho doanh nghiệp: chúng giải quyết những vấn đề gì?</h1>
+<blockquote>Công ty chúng tôi xây dựng các hệ thống thông minh phục vụ quản lý tài liệu doanh nghiệp và tự động hóa quy trình làm việc. Bài viết này mang tính cung cấp thông tin, dựa trên các nguồn công khai. Mọi số liệu và nguồn dẫn đều đã được kiểm chứng thủ công.</blockquote>
+<h2>Những điểm chính</h2>
+<ul><li>Công nghệ RAG (truy xuất tăng cường) trước tiên thực hiện tìm kiếm trên chính các tệp của bạn, sau đó tạo câu trả lời kèm theo các trích dẫn mà bạn có thể kiểm chứng [C23].</li><li>Tìm kiếm kết hợp và xếp hạng lại (reranking) — tìm kiếm cả theo khớp chính xác từ ngữ lẫn theo ngữ nghĩa [C23].</li><li>RAG không sửa chữa dữ liệu kém chất lượng hay quy trình làm việc sai lệch — hệ thống chỉ trung thực trích xuất những gì đang có, bao gồm toàn bộ sự hỗn loạn hiện hữu [C08].</li><li>Agentic RAG (RAG dạng tác nhân) thực hiện các thao tác nhiều bước (ví dụ: trích xuất → kiểm tra → định tuyến). Chi phí của giải pháp này có thể cao gấp 3,6 lần so với RAG cơ bản [C19].</li><li>Chỉ triển khai hệ thống dạng tác nhân ở nơi quy trình làm việc cụ thể thực sự cần đến nó — chứ không phải như một giải pháp mặc định cho mọi trường hợp [C12].</li></ul>
+<h2>RAG mang lại những gì — và điều gì nó không khắc phục được</h2>
+<h3>Truy xuất + neo vào thực tế (grounding) + trích dẫn từ tài liệu của chính bạn</h3>
+<p>Công nghệ RAG (tạo văn bản có hỗ trợ truy xuất — <em>retrieval-augmented generation</em>) giải quyết vấn đề tiếp cận thông tin bằng cách bổ sung kiến thức của AI bằng dữ liệu của chính bạn [C22]. Nói một cách đơn giản, quá trình diễn ra như sau: tài liệu của bạn — bao gồm cả bản quét — được đọc và chia nhỏ thành các đoạn riêng lẻ. Mỗi đoạn được chuyển đổi thành một "embedding" — một dạng dấu vân tay số cho phép hệ thống đánh giá mức độ gần nhau về mặt ý nghĩa giữa các đoạn, ngay cả khi chúng được viết bằng những từ khác nhau. Các "dấu vân tay" này được lưu trong cơ sở dữ liệu vector, được thiết kế riêng để nhanh chóng tìm ra những đoạn phù hợp nhất với câu hỏi đặt ra. Khi người dùng đặt câu hỏi, hệ thống tìm thấy các đoạn phù hợp, và mô hình tạo câu trả lời chỉ dựa trên dữ liệu tìm được — đồng thời chỉ rõ đoạn thông tin đó được lấy từ tài liệu nào.</p>
+<p>Bài nghiên cứu gốc về RAG (Lewis và cộng sự, NeurIPS 2020) giải thích rõ ràng nhất lý do tại sao cách tiếp cận này hiệu quả: sự kết hợp giữa bộ nhớ tham số của mô hình với cơ chế tìm kiếm theo biểu diễn vector dày đặc (dense retrieval) đã đạt được kết quả tốt nhất trong các tác vụ hỏi đáp miền mở (open-domain question answering), vượt qua các mô hình chỉ dựa vào "bộ nhớ" của chính chúng [C16].</p>
+<p>Hai khía cạnh kiến trúc cần được đặc biệt lưu ý. Thứ nhất là tìm kiếm kết hợp (kết hợp khớp từ khóa và tìm kiếm ngữ nghĩa). Ngày nay đây là tính năng tiêu chuẩn của hầu hết các nền tảng tìm kiếm (dù kiến trúc có thể khác nhau tùy nhà cung cấp), chứ không phải một tùy chọn độc quyền nào đó [C23]. Điều này quan trọng vì một điều khoản hợp đồng cụ thể có thể được tìm thấy bằng cách khớp chính xác từ ngữ cũng như bằng ý nghĩa. Thứ hai là xếp hạng lại (reranking) — một giai đoạn bổ sung giúp sắp xếp lại các kết quả tìm kiếm ban đầu theo mức độ liên quan. Trong tài liệu của các nhà cung cấp, phương pháp này thường được nhắc đến như một trong những công cụ tối ưu hóa hiệu quả nhất cho hệ thống RAG: nếu giai đoạn tìm kiếm đầu tiên hướng tới độ bao phủ tối đa (recall), thì xếp hạng lại giúp nâng cao độ chính xác của kết quả (precision) [C27].</p>
+<p>Cũng cần nhắc đến một cách tiếp cận thú vị khác trong việc xây dựng cơ sở dữ liệu hay "tri thức" (có thể bạn đã nghe thuật ngữ "bộ não thứ hai" — "Second Brain"). Khi câu hỏi đòi hỏi phân tích ngữ nghĩa dữ liệu từ nhiều tài liệu cùng lúc, công nghệ GraphRAG sẽ hỗ trợ. Nó xây dựng đồ thị tri thức (knowledge graph) và tạo ra các mô tả tổng quát về các nhóm chủ đề (cộng đồng) trong tập tài liệu. Điều này là cần thiết vì RAG tiêu chuẩn thường "không thể kết nối các mắt xích" thông tin rời rạc và xử lý kém các câu hỏi đòi hỏi phân tích toàn diện TOÀN BỘ tập tài liệu [C25]. Tuy nhiên, AI hỗ trợ ngữ cảnh dài (long-context) — cùng với RAG có khả năng xử lý khối lượng văn bản rất lớn trong một yêu cầu — chỉ là giải pháp thay thế một phần chứ không phải thay thế hoàn toàn GraphRAG. Theo kết quả nghiên cứu so sánh, ở các bài hỏi đáp, các mô hình loại này thường cho kết quả tốt hơn RAG, nhưng RAG vẫn giữ lợi thế trong các kịch bản hội thoại và các câu hỏi chung đòi hỏi đưa ra dữ liệu chính xác cụ thể. Do đó, việc lựa chọn giữa chúng luôn là một sự thỏa hiệp [C26]. Cũng cần lưu ý rằng việc xây dựng cơ sở dữ liệu Graph đòi hỏi nhiều thời gian và tài nguyên máy móc hơn RAG.</p>
+<figure><img src="../../assets/insights/final_article_02_vi_fig1.png" alt="Quy trình RAG hoạt động thế nào: từ tài liệu đến câu trả lời có trích dẫn" loading="lazy"><figcaption>Quy trình RAG hoạt động thế nào: từ tài liệu đến câu trả lời có trích dẫn</figcaption></figure>
+<h3>Điều này trông như thế nào trong công việc hàng ngày</h3>
+<p>Điều này có ý nghĩa gì trên thực tế, ví dụ vào một ngày thứ Ba làm việc bình thường? Sau khi dữ liệu được tải vào và lập chỉ mục, một nhân viên có thể đặt câu hỏi bằng ngôn ngữ tự nhiên và nhận được câu trả lời được tạo ra kèm theo liên kết đến nguồn hoặc phân tích nhiều tài liệu — với khả năng truy vết về tệp gốc. Đây chính xác là điều mà tài liệu dành cho nhà phát triển thường mô tả: "Nhận câu trả lời có căn cứ kèm liên kết đến nguồn… hệ thống thu thập bằng chứng và tạo câu trả lời, củng cố nó bằng các trích dẫn" [C23]. Trên thực tế, điều này thay đổi diễn biến thông thường: một câu hỏi như "những hợp đồng nào với nhà cung cấp X sẽ hết hạn trong quý này và các điều khoản gia hạn của chúng là gì?" không còn là lý do cho chuỗi email kéo dài ba ngày — giờ chỉ cần đặt một câu hỏi và nhận câu trả lời kèm trích dẫn. Người đặt câu hỏi không cần biết thông tin nằm trong thư mục nào, hệ thống nào hay ở đồng nghiệp nào — họ chỉ cần khả năng kiểm tra tệp gốc mà hệ thống chỉ ra. Chính khả năng truy vết này quyết định liệu nhóm có tin tưởng công cụ hay chỉ đơn giản bỏ qua nó: nếu câu trả lời có thể được kiểm chứng với nguồn gốc ban đầu trong vài giây, nhân viên sẽ ngừng chuyển tiếp câu hỏi qua lại giữa nhau và bắt đầu gửi chúng vào hệ thống. Vấn đề phụ thuộc được thảo luận ở Phần 1 thay đổi bản chất: tri thức không còn tập trung trong đầu một người — nó trở thành một phần của hệ thống mà bất kỳ ai cũng có thể truy vấn. Chính cách tiếp cận tương tự — tìm kiếm và tóm tắt trên một mảng tài liệu khổng lồ — là nền tảng cho các triển khai được đề cập trong Phần 3.</p>
+<h3>"Rác vào thì rác ra"; cần thiết kế lại quy trình; ảo giác được giảm thiểu nhưng không loại bỏ hoàn toàn</h3>
+<p>Hãy thẳng thắn: chính những yếu tố khiến RAG trở thành giải pháp hiệu quả cũng đồng thời xác định các hạn chế của nó. Cả ba khía cạnh dưới đây đều là những thực tế đã được ghi chép, không phải giả định lý thuyết.</p>
+<p>Thứ nhất, chất lượng dữ liệu — điều mà ở Phần 1 chúng tôi gọi là "hệ số nhân hiệu quả"; cơ chế tác động của nó nằm ở đây. 38% các tổ chức được khảo sát gặp phải vấn đề dữ liệu không được cập nhật [C08]. Nếu dữ liệu không cập nhật, kết quả tìm kiếm — dù được thiết kế tinh vi đến đâu — sẽ phản ánh tình trạng chỉ phù hợp với quý trước. Thứ hai, quy trình. Theo kết luận của Gartner tháng 12/2026, nhiều tổ chức "mắc kẹt" ở giai đoạn thí điểm: "Nhiều công ty cho rằng họ có vấn đề về AI, trong khi thực tế vấn đề nằm ở mô hình vận hành… họ đang cố gắng mở rộng quy mô các hệ thống tự hành bằng cách sử dụng các quy trình vốn được thiết kế cho con người" [C29]. Hệ thống tài liệu sẽ không tự thiết kế lại quy trình phê duyệt của bạn — nó chỉ trung thực tự động hóa quy trình mà bạn cung cấp, bao gồm cả những khiếm khuyết của nó. Thứ ba, "ảo giác" (tạo ra thông tin không đáng tin cậy). Chúng có thể được giảm thiểu nhờ neo vào các nguồn đã kiểm chứng, nhưng không thể loại bỏ hoàn toàn [C17]. Sớm hay muộn hệ thống cũng sẽ đưa ra một câu trả lời sai nhưng nghe khá thuyết phục — dù bạn có muốn hay không. Chính vì vậy, ở mọi giai đoạn luôn cần có sự kiểm tra và chuyên môn của con người. Bản thân AI không thay thế nhân viên của bạn; nó tối ưu hóa công việc và nhân lên tri thức của họ.</p>
+<h2>Khi RAG cơ bản là chưa đủ: Agentic RAG</h2>
+<p>RAG cơ bản trả lời câu hỏi. Tuy nhiên, nếu nhớ lại phần về hợp đồng ở Phần 1, có thể thấy những khía cạnh tốn nhiều công sức nhất khi làm việc với hợp đồng không phải là trả lời câu hỏi mà là chuỗi hành động: theo dõi ngày gia hạn, trích xuất điều khoản, đối chiếu chúng với danh sách kiểm tra, chuyển bản dự thảo tài liệu để phê duyệt, ghi nhận quyết định đã đưa ra. Câu trả lời cho câu hỏi "các điều khoản gia hạn là gì?" chỉ là một giai đoạn trong quy trình này. Các bước còn lại vẫn cần sự tham gia của con người. Chính khoảng trống đó là lý do tồn tại của Agentic RAG và một số giải pháp lai.</p>
+<h3>Từ trả lời câu hỏi đến thực hiện các thao tác nhiều bước</h3>
+<p>Trong cách tiếp cận dạng tác nhân, mô hình lập kế hoạch cho một chuỗi bước, sử dụng truy xuất chỉ như một trong các công cụ: nó trích xuất dữ liệu từ hợp đồng, kiểm tra theo danh sách kiểm tra, gửi tài liệu để phê duyệt, cập nhật hệ thống ghi nhận và đánh dấu ngày gia hạn — trong khi con người đưa ra các quyết định then chốt tại những giai đoạn nhất định. Các thành phần cơ bản của hệ thống như vậy được mô tả trong tài liệu chuyên ngành: truy xuất được trình bày như một công cụ có thể gọi được; các nguyên thủy lập kế hoạch; các tác nhân phụ (subagents); và các tiêu chí đánh giá [C21]. Trong bài viết này, thuật ngữ "dạng tác nhân" (agentic) được dùng đúng theo nghĩa đó: thực hiện các thao tác nhiều bước với sự trợ giúp của nhiều công cụ khác nhau, chứ không đơn thuần là một "chatbot có thêm tính năng". Tức là chúng ta đang nói đến một hệ thống xử lý dữ liệu đa dạng hoàn chỉnh.</p>
+<h3>Khi nào sự phức tạp tăng thêm là chính đáng — và khi nào không</h3>
+<p>Vậy khi nào thực sự nên sử dụng tác nhân? Nghiên cứu kỹ lưỡng nhất mà chúng tôi tìm thấy — một bài báo trình bày trong nhánh công nghiệp của hội nghị ACL 2026 — cho thấy kết quả trái ngược với sự cường điệu phổ biến: "cả RAG nâng cao (Enhanced) lẫn RAG dạng tác nhân (Agentic) đều không phải là giải pháp tốt nhất trong mọi trường hợp" [C19]. Trong các lĩnh vực được xác định rõ ràng với hành vi người dùng có thể dự đoán được, Agentic RAG xử lý tốt việc diễn giải ý định; tuy nhiên, trong các lĩnh vực rộng hơn hoặc "nhiễu" hơn, một hệ thống được tối ưu hóa tốt với các tuyến xử lý truy vấn cố định lại tỏ ra đáng tin cậy hơn [C19]. Chênh lệch chi phí khá tự nhiên: Agentic RAG tốn kém hơn tới 3,6 lần do các giai đoạn suy luận bổ sung và các lần gọi công cụ lặp lại. Đồng thời, một RAG cơ bản được cấu hình đúng cách không chỉ có thể ngang bằng mà còn có thể vượt qua Agentic RAG về hiệu quả, trong khi vẫn là giải pháp tiết kiệm hơn [C19]. Khuyến nghị của Gartner phù hợp với kết quả nghiên cứu: sử dụng AI agent khi cần ra quyết định, tự động hóa cho các quy trình thường nhật, và trợ lý cho việc truy xuất thông tin đơn giản. Đồng thời, "nhiều trường hợp sử dụng được định vị là dạng tác nhân ngày nay không đòi hỏi triển khai dạng tác nhân" [C12]. Xét về rủi ro, cần tiếp cận một cách phê phán các bài trình bày của nhà cung cấp đặt cược vào công nghệ "dạng tác nhân": hơn 40% dự án AI dạng tác nhân được dự báo sẽ bị hủy vào cuối năm 2027 do chi phí tăng cao, giá trị kinh doanh không rõ ràng hoặc kiểm soát rủi ro không đầy đủ [C12]. Ngoài ra, đến năm 2028, 70% doanh nghiệp được dự báo sẽ từ bỏ các giải pháp Agentic AI do đội ngũ kỹ thuật phía nhà cung cấp xây dựng, vì họ sẽ rơi vào tình trạng "bị mắc kẹt bởi chi phí tăng vọt và không thể tự mình phát triển hệ thống" [C13]. Nói đơn giản: AI có agent là công cụ cho các quy trình đòi hỏi hành động tích cực, và nó không hề rẻ (theo quy luật, đó là giải pháp tùy chỉnh cần nhiều thời gian phát triển hơn). Chỉ nên mua nó cho những nhiệm vụ thực sự cần thiết, không phải như giải pháp mặc định cho mọi trường hợp.</p>
+<h2>Tài liệu tham khảo</h2>
+<ul><li>[C08] ChapsVision/Argonos, "State of Enterprise Agentic AI in 2026" (báo cáo từ nhà cung cấp) — <a href="https://www.argonos.com/white-paper/the-state-of-enterprise-agentic-ai-in-2026/">https://www.argonos.com/white-paper/the-state-of-enterprise-agentic-ai-in-2026/</a></li><li>[C12] Thông cáo báo chí của Gartner (25/06/2025): hơn 40% dự án AI dạng tác nhân được dự báo sẽ bị hủy vào cuối năm 2027 — <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027</a></li><li>[C13] Thông cáo báo chí của Gartner (29/09/2026): 70% doanh nghiệp được dự báo sẽ từ bỏ các giải pháp Agentic AI do nhà cung cấp xây dựng vào năm 2028 — <a href="https://www.gartner.com/en/newsroom/press-releases/2026-09-29-gartner-predicts-70-percent-of-enterprises-will-abandon-agentic-ai-built-by-vendor-forward-deployed-engineering-by-2028">https://www.gartner.com/en/newsroom/press-releases/2026-09-29-gartner-predicts-70-percent-of-enterprises-will-abandon-agentic-ai-built-by-vendor-forward-deployed-engineering-by-2028</a></li><li>[C16] Lewis và cộng sự, "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks" (NeurIPS 2020; arXiv:2005.11401) — <a href="https://arxiv.org/abs/2005.11401">https://arxiv.org/abs/2005.11401</a></li><li>[C17] Khảo sát về RAG: ảo giác và neo vào thực tế trong các hệ thống truy xuất tăng cường (arXiv:2311.05232) — <a href="https://arxiv.org/abs/2311.05232">https://arxiv.org/abs/2311.05232</a></li><li>[C19] ACL 2026 (Industry Track): so sánh giữa Enhanced RAG và Agentic RAG (chi phí cao gấp tới 3,6 lần; không bên nào vượt trội trong mọi trường hợp) — <a href="https://aclanthology.org/2026.acl-industry.5/">https://aclanthology.org/2026.acl-industry.5/</a></li><li>[C21] Tài liệu LangChain, hướng dẫn RAG của DeepAgents — <a href="https://docs.langchain.com/oss/python/deepagents/rag">https://docs.langchain.com/oss/python/deepagents/rag</a></li><li>[C22] Tài liệu LlamaIndex, "Tìm hiểu về RAG" — <a href="https://developers.llamaindex.ai/python/framework/understanding/rag/">https://developers.llamaindex.ai/python/framework/understanding/rag/</a></li><li>[C23] Tài liệu Pinecone (tìm kiếm kết hợp, xếp hạng lại, câu trả lời có trích dẫn) — <a href="https://docs.pinecone.io/home">https://docs.pinecone.io/home</a></li><li>[C25] Tài liệu Microsoft GraphRAG — <a href="https://microsoft.github.io/graphrag/">https://microsoft.github.io/graphrag/</a></li><li>[C26] Nghiên cứu đánh giá ngữ cảnh dài so với RAG (arXiv:2501.01880) — <a href="https://arxiv.org/abs/2501.01880">https://arxiv.org/abs/2501.01880</a></li><li>[C27] Tài liệu LlamaIndex, hướng dẫn mô-đun rerankers — <a href="https://developers.llamaindex.ai/python/framework/module_guides/models/rerankers/">https://developers.llamaindex.ai/python/framework/module_guides/models/rerankers/</a></li><li>[C29] Thông cáo báo chí của Gartner (09/12/2026): 35% tổ chức bị mắc kẹt ở giai đoạn thí điểm AI (298 nhà lãnh đạo I&amp;O) — <a href="https://www.gartner.com/en/newsroom/press-releases/2026-12-09-gartner-says-35-percent-of-organizations-remain-locked-in-the-ai-pilot-phase">https://www.gartner.com/en/newsroom/press-releases/2026-12-09-gartner-says-35-percent-of-organizations-remain-locked-in-the-ai-pilot-phase</a></li></ul>
+        <nav class="part-nav" aria-label="Series navigation">
+          <a href="../document-chaos-cost-smb/">← Phần 1</a>
+          <a href="../rag-evidence-case-studies/">Phần 3 →</a>        </nav>
+        <p class="back-to-hub"><a href="../">← Về trang Bài viết</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand brand-footer" href="../../">
+        <img class="brand-logo brand-logo-footer" src="../../assets/logo-lockup-light.png" alt="KINESIS" width="140" height="24">
+      </a>
+      <p class="footer-links"><a href="../">Bài viết</a></p>
+      <p class="footer-legal">CÔNG TY TNHH KINESIS · MST 0317474288 · Số 3, Nguyễn Cơ Thạch, An Khánh, TP. Hồ Chí Minh</p>
+      <p class="footer-rights">© 2026 KINESIS. Tất cả quyền được bảo lưu.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var t = document.querySelector('.nav-toggle');
+      var m = document.getElementById('mobile-menu');
+      t.addEventListener('click', function () {
+        m.hidden = !m.hidden;
+        t.setAttribute('aria-expanded', String(!m.hidden));
+      });
+      m.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { m.hidden = true; });
+      });
+      document.querySelectorAll('.lang-btn[data-href]').forEach(function (b) {
+        b.addEventListener('click', function () { window.location.href = b.getAttribute('data-href'); });
+      });
+    })();
+  </script>
+</body>
+</html>
