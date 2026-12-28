@@ -695,6 +695,24 @@ button { font: inherit; cursor: pointer; }
 .form-status { min-height: 1.5em; margin-top: 0.85rem; font-size: 0.9rem; font-weight: 500; }
 .form-status.is-success { color: #1d7a3e; }
 .form-status.is-error { color: #b3261e; }
+.form-status.is-sending { color: var(--muted); }
+/* Sending indicator: grey solid circle, sine pulse, centered on the message field */
+.field.is-sending { position: relative; }
+.field.is-sending textarea { opacity: 0.35; transition: opacity 0.25s ease; }
+.form-spinner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  background: #98a1ab;
+  pointer-events: none;
+  animation: form-pulse 1.4s ease-in-out infinite alternate;
+}
+@keyframes form-pulse {
+  from { transform: scale(0.72); opacity: 0.45; }
+  to { transform: scale(1.18); opacity: 0.95; }
+}
 
 .direct-panel {
   background: var(--dark-2);
@@ -897,6 +915,7 @@ a.qr-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px;
   .mini-node { animation: none; opacity: 1; }
   .mini-core, .status-progress i, .caret { animation: none; }
   .feature, .btn { transition: none; }
+  .form-spinner { animation: none; opacity: 0.8; }
 }
 
 /* ---------- Insights (hub + article pages) ---------- */

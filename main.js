@@ -14,23 +14,13 @@
   /* ---------- i18n ---------- */
 
   function currentLang() {
-    var p = window.location.pathname;
-    // 1. Priority: The physical folder dictates the language
-    if (/\/en(\/|$)/.test(p)) return "en";
-    if (/\/ru(\/|$)/.test(p)) return "ru";
-    
-    // 2. Fallback: Check URL parameters
     var params = new URLSearchParams(window.location.search);
     var q = params.get("lang");
     if (LANGS.indexOf(q) !== -1) return q;
-    
-    // 3. Fallback: Local storage (only if not in a specific folder)
     try {
       var stored = localStorage.getItem(STORAGE_KEY);
       if (LANGS.indexOf(stored) !== -1) return stored;
     } catch (e) { /* private mode */ }
-    
-    // 4. Fallback: Default HTML attribute
     var def = document.documentElement.getAttribute("data-default-lang");
     return LANGS.indexOf(def) !== -1 ? def : "vi";
   }
@@ -121,6 +111,12 @@
     });
 
     try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore */ }
+
+    var url = new URL(window.location.href);
+    if (url.searchParams.get("lang") !== lang) {
+      url.searchParams.set("lang", lang);
+      history.replaceState(null, "", url);
+    }
   }
 
   /* ---------- Hero demo (typed Q&A) ---------- */
@@ -278,11 +274,18 @@
       var action = form.getAttribute("action") || "";
       status.textContent = "";
       status.className = "form-status";
-      
+
       var btn = form.querySelector(".btn-submit");
       if (btn) btn.disabled = true;
 
       function done(ok, text) {
+        if (finished) return;
+        finished = true;
+        if (slowTimer) clearTimeout(slowTimer);
+        if (timeoutId) clearTimeout(timeoutId);
+        if (placeSpinner) window.removeEventListener("resize", placeSpinner);
+        if (spinner && spinner.parentNode) spinner.parentNode.removeChild(spinner);
+        if (taField && taField.parentNode) taField.parentNode.classList.remove("is-sending");
         status.textContent = text;
         status.className = "form-status " + (ok ? "is-success" : "is-error");
         if (btn) btn.disabled = false;
@@ -304,13 +307,52 @@
         return;
       }
 
-      fetch(action, { method: "POST", body: fd, headers: { Accept: "application/json" } })
+      /* Sending indicator: pulsing grey circle centered on the message field, text faded */
+      var finished = false, slowTimer = null, timeoutId = null, spinner = null, placeSpinner = null;
+      var taField = form.querySelector('textarea[name="message"]');
+      if (taField && taField.parentNode) {
+        var field = taField.parentNode;
+        spinner = document.createElement("span");
+        spinner.className = "form-spinner";
+        spinner.setAttribute("aria-hidden", "true");
+        /* getBoundingClientRect (not offset*): accurate despite .reveal transforms;
+           inline position:relative guarantees the containing block */
+        field.style.position = "relative";
+        placeSpinner = function () {
+          var fr = field.getBoundingClientRect();
+          var tr = taField.getBoundingClientRect();
+          spinner.style.left = (tr.left - fr.left + tr.width / 2) + "px";
+          spinner.style.top = (tr.top - fr.top + tr.height / 2) + "px";
+        };
+        placeSpinner();
+        window.addEventListener("resize", placeSpinner);
+        taField.parentNode.appendChild(spinner);
+        taField.parentNode.classList.add("is-sending");
+      }
+
+      /* Progressive status: "Sending…" now, "Still sending…" after 5s */
+      status.textContent = t.sending || "Sending…";
+      status.className = "form-status is-sending";
+      slowTimer = setTimeout(function () {
+        if (!finished) status.textContent = t.sendingLong || "Still sending — this can take up to a minute…";
+      }, 5000);
+
+      /* 90s patience: FormSubmit's first request can be slow (cold start).
+         Timeout = "may still be processing" (no auto-retry: avoids duplicate emails). */
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      if (ctrl) timeoutId = setTimeout(function () { ctrl.abort(); }, 90000);
+
+      fetch(action, { method: "POST", body: fd, headers: { Accept: "application/json" }, signal: ctrl ? ctrl.signal : undefined })
         .then(function (r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
+          if (!r.ok) { done(false, t.error || "Error sending message."); return; }
           done(true, t.success || "Sent.");
         })
-        .catch(function () { 
-          done(false, t.error || "Error sending message."); 
+        .catch(function () {
+          if (ctrl && ctrl.signal.aborted) {
+            done(false, t.timeout || "Your request may still be processing. Please wait a moment before retrying, or email us directly at kinesiscomp@gmail.com.");
+          } else {
+            done(false, t.error || "Error sending message.");
+          }
         });
     });
   }
@@ -1176,30 +1218,36 @@
     initReveals();
     initBackground();
     initHeroLinks();
-    initForm();
+    initForm(); // Initialize form once (Listener handles dict dynamically)
 
     var lang = currentLang();
     loadContent(lang).then(function (dict) {
       if (!dict) return; 
-      currentDict = dict;
+      currentDict = dict; // Save dictionary globally
       applyLang(lang, dict);
       demo.start(dict.demo ? dict.demo.qa : []);
     });
 
-    // Language Switcher - Standard Navigation
+    // Language Switcher
     document.querySelectorAll(".lang-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var next = btn.getAttribute("data-lang");
         if (!next || next === currentLang()) return;
 
-        try { localStorage.setItem(STORAGE_KEY, next); } catch (e) { /* ignore */ }
-
-        // Force page reload to the physical folder
-        if (next === "vi") {
-          window.location.href = "/";
-        } else {
-          window.location.href = "/" + next + "/";
+        // --- CLEAR THE FORM SUCCESS MESSAGE ---
+        var formStatus = document.getElementById("form-status");
+        if (formStatus) {
+          formStatus.textContent = "";
+          formStatus.className = "form-status";
         }
+        // --------------------------------------
+
+        loadContent(next).then(function (dict) {
+          if (!dict) return;
+          currentDict = dict; // Update dictionary globally on switch
+          applyLang(next, dict);
+          demo.start(dict.demo ? dict.demo.qa : []);
+        });
       });
     });
   }

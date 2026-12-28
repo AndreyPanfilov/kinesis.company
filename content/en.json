@@ -232,7 +232,10 @@
       "phEmail": "you@company.vn",
       "phMessage": "What types of files do you have? Roughly how many?",
       "success": "Thank you! Your request is in — we'll get back to you soon.",
-      "error": "Couldn't send it. Please contact us directly: kinesiscomp@gmail.com"
+      "error": "Couldn't send it. Please contact us directly: kinesiscomp@gmail.com",
+      "sending": "Sending…",
+      "sendingLong": "Still sending — this can take up to a minute…",
+      "timeout": "Your request may still be processing. Please wait a moment before retrying, or email us directly at kinesiscomp@gmail.com."
     },
     "direct": {
       "title": "Or reach us directly",
