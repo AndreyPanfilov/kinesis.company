@@ -368,7 +368,8 @@
         </div>
       </header>
       <div class="contact-grid">
-        <form class="contact-form reveal" id="quote-form" action="https://formsubmit.co/ajax/b971085ade24657a282b093e223314ab" method="POST" novalidate>
+        <form class="contact-form reveal" id="quote-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="23186eb8-3a1b-473c-aeff-7c68ffd64da8">
           <div class="field">
             <label for="f-name" data-i18n="contact.form.name">Имя</label>
             <input type="text" id="f-name" name="name" required autocomplete="name" data-i18n-ph="contact.form.phName" placeholder="Иван Иванов">
@@ -379,13 +380,13 @@
           </div>
           <div class="field">
             <label for="f-email" data-i18n="contact.form.email">Email или телефон</label>
-            <input type="text" id="f-email" name="email" required autocomplete="email" data-i18n-ph="contact.form.phEmail" placeholder="you@company.vn">
+            <input type="text" id="f-email" name="contact" required autocomplete="email" data-i18n-ph="contact.form.phEmail" placeholder="you@company.vn">
           </div>
           <div class="field">
             <label for="f-message" data-i18n="contact.form.message">Сообщение</label>
             <textarea id="f-message" name="message" rows="5" required data-i18n-ph="contact.form.phMessage" placeholder="Типы документов, объём, оборудование…"></textarea>
           </div>
-          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none">
           <button type="submit" class="btn btn-primary btn-submit" data-i18n="contact.form.submit">Запросить расчёт</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>

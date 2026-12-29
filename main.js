@@ -246,7 +246,7 @@
     });
   }
 
-  /* ---------- Quote form (FormSubmit AJAX) ---------- */
+  /* ---------- Quote form (Web3Forms) ---------- */
 
   function initForm() {
     var form = document.getElementById("quote-form");
@@ -263,15 +263,16 @@
       
       if (!form.checkValidity()) { form.reportValidity(); return; }
 
-      var gotcha = form.querySelector('[name="_gotcha"]');
-      if (gotcha && gotcha.value) {
-        status.textContent = t.success || "";
-        status.className = "form-status is-success";
-        return;
-      }
-
       var fd = new FormData(form);
       var action = form.getAttribute("action") || "";
+      /* Web3Forms: the visible "Email or phone" field arrives as `contact`
+         (botcheck honeypot is handled server-side). Mirror the value as
+         `email` (reply-to) when it's an address, else `phone`. */
+      var contactVal = String(fd.get("contact") || "").trim();
+      if (contactVal) {
+        if (contactVal.indexOf("@") !== -1) fd.append("email", contactVal);
+        else fd.append("phone", contactVal);
+      }
       status.textContent = "";
       status.className = "form-status";
 
@@ -309,21 +310,6 @@
         if (ok) form.reset();
       }
 
-      if (action.indexOf("YOUR_FORM_ID") !== -1) {
-        var subject = encodeURIComponent((t.name ? t.name : "Name") + ": " + (fd.get("name") || ""));
-        var bodyLines = [
-          (t.name ? t.name : "Name") + ": " + (fd.get("name") || ""),
-          (t.company ? t.company : "Company") + ": " + (fd.get("company") || ""),
-          (t.email ? t.email : "Email") + ": " + (fd.get("email") || ""),
-          "",
-          (t.message ? t.message : "Message") + ":",
-          String(fd.get("message") || "")
-        ];
-        window.location.href = "mailto:kinesiscomp@gmail.com?subject=" + subject + "&body=" + encodeURIComponent(bodyLines.join("\n"));
-        done(true, t.success || "Sent.");
-        return;
-      }
-
       /* Sending indicator: pulsing grey circle centered on the message field, text faded */
       var finished = false, slowTimer = null, timeoutId = null, spinner = null, placeSpinner = null;
       var taField = form.querySelector('textarea[name="message"]');
@@ -354,22 +340,22 @@
         if (!finished) status.textContent = t.sendingLong || "Still sending — this can take up to a minute…";
       }, 5000);
 
-      /* 90s patience: FormSubmit's first request can be slow (cold start).
-         Timeout = "may still be processing" (no auto-retry: avoids duplicate emails). */
+      /* 30s timeout: Web3Forms is fast; a 30s silence is a real failure.
+         Error/timeout both show the direct-email fallback (no auto-retry). */
       var ctrl = ("AbortController" in window) ? new AbortController() : null;
-      if (ctrl) timeoutId = setTimeout(function () { ctrl.abort(); }, 90000);
+      if (ctrl) timeoutId = setTimeout(function () { ctrl.abort(); }, 30000);
 
       fetch(action, { method: "POST", body: fd, headers: { Accept: "application/json" }, signal: ctrl ? ctrl.signal : undefined })
         .then(function (r) {
-          if (!r.ok) { done(false, t.error || "Error sending message."); return; }
-          done(true, t.success || "Sent.");
+          /* Web3Forms answers JSON: success only when HTTP ok AND success === true
+             (it can return 200 with success:false on validation problems) */
+          return r.json().catch(function () { return null; }).then(function (data) {
+            if (r.ok && data && data.success === true) { done(true, t.success || "Sent."); return; }
+            done(false, t.error || "Error sending message.");
+          });
         })
         .catch(function () {
-          if (ctrl && ctrl.signal.aborted) {
-            done(false, t.timeout || "Your request may still be processing. Please wait a moment before retrying, or email us directly at kinesiscomp@gmail.com.");
-          } else {
-            done(false, t.error || "Error sending message.");
-          }
+          done(false, t.error || "Error sending message.");
         });
     });
   }
