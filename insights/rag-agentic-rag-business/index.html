@@ -133,21 +133,33 @@
         m.hidden = true;
         t.setAttribute('aria-expanded', 'false');
       }
-      var openedAt = 0;
+      /* Momentum-aware scroll gate (operator request 2026-12-29): a touch
+         fling keeps firing scroll events for 1-2s after the finger lifts —
+         a tap on the hamburger during a fling must open the menu and keep it
+         open. Gate armed on open, refreshed by each scroll event, disarmed
+         180ms after the last one (250ms if the page is already still). */
+      var scrollGate = false, scrollGateTimer = null;
+      function armScrollGate() {
+        scrollGate = true;
+        clearTimeout(scrollGateTimer);
+        scrollGateTimer = setTimeout(function () { scrollGate = false; }, 250);
+      }
       t.addEventListener('click', function () {
-        if (m.hidden) openedAt = Date.now();
+        if (m.hidden) armScrollGate();
         m.hidden = !m.hidden;
         t.setAttribute('aria-expanded', String(!m.hidden));
       });
       m.querySelectorAll('a').forEach(function (a) {
         a.addEventListener('click', function () { close(); });
       });
-      /* Close on scroll or tap outside the menu (operator request 2026-12-29).
-         Scroll-close gated: ignore scroll events within 400ms of opening —
-         the opening tap can nudge the scroll position and must not instantly
-         kill the fresh menu. */
       window.addEventListener('scroll', function () {
-        if (!m.hidden && Date.now() - openedAt > 400) close();
+        if (m.hidden) return;
+        if (scrollGate) {
+          clearTimeout(scrollGateTimer);
+          scrollGateTimer = setTimeout(function () { scrollGate = false; }, 180);
+          return;
+        }
+        close();
       }, { passive: true });
       document.addEventListener('click', function (e) {
         if (m.hidden) return;

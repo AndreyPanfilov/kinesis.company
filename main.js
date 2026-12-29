@@ -235,21 +235,36 @@
       menu.hidden = !open;
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     }
-    var openedAt = 0;
+    /* Close on scroll or tap outside the menu (operator request 2026-12-29).
+       Momentum-aware scroll gate: on touch, a fling keeps firing scroll events
+       for 1-2s after the finger lifts. A tap on the hamburger DURING a fling
+       must open the menu and keep it open; only scrolling that continues AFTER
+       the momentum has stopped closes it. The gate is armed when the menu
+       opens, refreshed by every scroll event while it lasts, and disarmed
+       180ms after the last scroll event (or 250ms after opening when the page
+       is already still). */
+    var scrollGate = false, scrollGateTimer = null;
+    function armScrollGate() {
+      scrollGate = true;
+      clearTimeout(scrollGateTimer);
+      scrollGateTimer = setTimeout(function () { scrollGate = false; }, 250);
+    }
     toggle.addEventListener("click", function () {
       var willOpen = menu.hidden;
-      if (willOpen) openedAt = Date.now();
+      if (willOpen) armScrollGate();
       setOpen(willOpen);
     });
     menu.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", function () { setOpen(false); });
     });
-    /* Close on scroll or tap outside the menu (operator request 2026-12-29).
-       Scroll-close is gated: ignore scroll events within 400ms of opening —
-       the opening tap itself can nudge the scroll position (focus, scroll
-       anchoring, inertia), and that must not instantly kill the fresh menu. */
     window.addEventListener("scroll", function () {
-      if (!menu.hidden && Date.now() - openedAt > 400) setOpen(false);
+      if (menu.hidden) return;
+      if (scrollGate) {
+        clearTimeout(scrollGateTimer);
+        scrollGateTimer = setTimeout(function () { scrollGate = false; }, 180);
+        return;
+      }
+      setOpen(false);
     }, { passive: true });
     document.addEventListener("click", function (e) {
       if (menu.hidden) return;
