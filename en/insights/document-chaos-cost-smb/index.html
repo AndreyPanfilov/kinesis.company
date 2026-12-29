@@ -151,7 +151,20 @@
         clearTimeout(scrollGateTimer);
         scrollGateTimer = setTimeout(function () { scrollGate = false; }, 250);
       }
+      /* Open on touchstart too: while a momentum scroll is still running the
+         browser swallows taps — no click fires until the page stops. The
+         synthetic click that follows the same touch is ignored for 500ms. */
+      var touchOpenedAt = 0;
+      t.addEventListener('touchstart', function () {
+        if (m.hidden) {
+          touchOpenedAt = Date.now();
+          armScrollGate();
+          m.hidden = false;
+          t.setAttribute('aria-expanded', 'true');
+        }
+      }, { passive: true });
       t.addEventListener('click', function () {
+        if (Date.now() - touchOpenedAt < 500) return;
         if (m.hidden) armScrollGate();
         m.hidden = !m.hidden;
         t.setAttribute('aria-expanded', String(!m.hidden));

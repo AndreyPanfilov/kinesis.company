@@ -632,6 +632,7 @@ button { font: inherit; cursor: pointer; }
   margin-bottom: 1.1rem;
 }
 .about-text p { color: var(--ink-soft); margin-bottom: 0.95rem; max-width: 60ch; }
+.about-tagline { font-weight: 700; color: var(--ink); }
 .facts { border-top: 2px solid var(--ink); }
 .fact { padding: 0.95rem 0; border-bottom: 1px solid var(--line); }
 .fact dt {

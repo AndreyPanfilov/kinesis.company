@@ -197,8 +197,11 @@
   "about": {
     "eyebrow": "About KINESIS",
     "title": "Hardcore engineering, not just software.",
-    "p1": "KINESIS (CÔNG TY TNHH KINESIS) is based in Ho Chi Minh City. Founded by Andrey Panfilov, a physicist and systems engineer with 16 years of experience in high-performance computing and GPU architecture. We build robust, locally hosted AI systems.",
-    "p2": "We handle the entire stack—from writing the custom document-processing software to building the physical workstation. You talk directly to the engineer who builds your system.",
+    "p1": "KINESIS (CÔNG TY TNHH KINESIS) is an independent, owner-operated engineering company based in Ho Chi Minh City, Vietnam.",
+    "p2": "No account managers. No subcontractors. No layers between you and the engineer building your system. The same person who designs the solution writes the software, assembles the hardware, and provides direct technical support.",
+    "p3": "The founder is a physicist with 25+ years of hands-on engineering experience, including 18 years in scientific computing (C++, CUDA, Python, PyTorch), alongside extensive work in computer graphics, VFX and simulation — from fluid dynamics to custom tools, VEX and OpenGL.",
+    "p4": "Today, we apply that engineering experience to building practical, robust AI systems that run locally on your own hardware. Our focus is on making advanced technology useful for real businesses: processing documents, extracting valuable information, and making company knowledge easier to access — without sending sensitive data to external AI services or relying on another cloud subscription.",
+    "tagline": "Direct engineering. Practical AI. Your data stays under your control.",
     "f1": {
       "k": "Headquarters",
       "v": "Ho Chi Minh City, Vietnam"

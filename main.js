@@ -249,7 +249,21 @@
       clearTimeout(scrollGateTimer);
       scrollGateTimer = setTimeout(function () { scrollGate = false; }, 250);
     }
+    /* Open on touchstart, not only click: while a momentum scroll is still
+       running the browser swallows taps — no click event fires until the page
+       stops moving. touchstart fires immediately, so the menu opens mid-fling.
+       The synthetic click that follows the same touch is ignored for 500ms so
+       it does not toggle the menu back off. */
+    var touchOpenedAt = 0;
+    toggle.addEventListener("touchstart", function () {
+      if (menu.hidden) {
+        touchOpenedAt = Date.now();
+        armScrollGate();
+        setOpen(true);
+      }
+    }, { passive: true });
     toggle.addEventListener("click", function () {
+      if (Date.now() - touchOpenedAt < 500) return;
       var willOpen = menu.hidden;
       if (willOpen) armScrollGate();
       setOpen(willOpen);

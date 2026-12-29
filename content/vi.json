@@ -197,8 +197,11 @@
   "about": {
     "eyebrow": "Về KINESIS",
     "title": "Kỹ thuật thực chiến, không chỉ là phần mềm.",
-    "p1": "KINESIS (CÔNG TY TNHH KINESIS) có trụ sở tại TP. Hồ Chí Minh. Được sáng lập bởi Andrey Panfilov, một nhà vật lý và kỹ sư hệ thống với 16 năm kinh nghiệm trong lĩnh vực điện toán hiệu suất cao và kiến trúc GPU. Chúng tôi xây dựng các hệ thống AI mạnh mẽ, lưu trữ nội bộ.",
-    "p2": "Chúng tôi xử lý toàn bộ hệ thống—từ việc viết phần mềm xử lý tài liệu tùy chỉnh đến việc tự lắp ráp máy trạm vật lý. Bạn sẽ làm việc trực tiếp với kỹ sư xây dựng hệ thống của bạn.",
+    "p1": "KINESIS (CÔNG TY TNHH KINESIS) là công ty kỹ thuật độc lập, do chính người sáng lập trực tiếp điều hành và tham gia vào các dự án, có trụ sở tại Thành phố Hồ Chí Minh, Việt Nam.",
+    "p2": "Không có nhân viên quản lý khách hàng trung gian. Không thuê nhà thầu phụ. Không có tầng lớp trung gian giữa bạn và kỹ sư trực tiếp xây dựng hệ thống. Cùng một người thiết kế giải pháp, phát triển phần mềm, lắp ráp phần cứng và trực tiếp hỗ trợ kỹ thuật.",
+    "p3": "Người sáng lập là một nhà vật lý với hơn 25 năm kinh nghiệm kỹ thuật thực tiễn, trong đó có 18 năm làm việc trong lĩnh vực tính toán khoa học (C++, CUDA, Python, PyTorch), cùng nhiều năm kinh nghiệm trong đồ họa máy tính, VFX và mô phỏng — từ mô phỏng chất lưu đến phát triển các công cụ chuyên dụng, VEX và OpenGL.",
+    "p4": "Ngày nay, chúng tôi ứng dụng kinh nghiệm kỹ thuật đó để xây dựng các hệ thống AI thiết thực và đáng tin cậy, vận hành trực tiếp trên phần cứng của khách hàng. Mục tiêu của chúng tôi là đưa công nghệ tiên tiến vào giải quyết các nhu cầu thực tế của doanh nghiệp: xử lý tài liệu, trích xuất thông tin có giá trị và giúp khai thác tri thức nội bộ một cách dễ dàng — mà không cần gửi dữ liệu nhạy cảm đến các dịch vụ AI bên ngoài hay phụ thuộc vào các gói thuê bao đám mây.",
+    "tagline": "AI lấy kỹ thuật làm nền tảng. Được xây dựng cho doanh nghiệp của bạn. Vận hành trên phần cứng của bạn.",
     "f1": {
       "k": "Trụ sở chính",
       "v": "TP. Hồ Chí Minh, Việt Nam"
