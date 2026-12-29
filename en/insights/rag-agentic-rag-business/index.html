@@ -129,12 +129,24 @@
     (function () {
       var t = document.querySelector('.nav-toggle');
       var m = document.getElementById('mobile-menu');
+      function close() {
+        if (m.hidden) return;
+        m.hidden = true;
+        t.setAttribute('aria-expanded', 'false');
+      }
       t.addEventListener('click', function () {
         m.hidden = !m.hidden;
         t.setAttribute('aria-expanded', String(!m.hidden));
       });
       m.querySelectorAll('a').forEach(function (a) {
-        a.addEventListener('click', function () { m.hidden = true; });
+        a.addEventListener('click', function () { close(); });
+      });
+      /* Close on scroll or tap outside the menu (operator request 2026-12-29) */
+      window.addEventListener('scroll', close, { passive: true });
+      document.addEventListener('click', function (e) {
+        if (m.hidden) return;
+        if (m.contains(e.target) || t.contains(e.target)) return;
+        close();
       });
       document.querySelectorAll('.lang-btn[data-href]').forEach(function (b) {
         b.addEventListener('click', function () { window.location.href = b.getAttribute('data-href'); });

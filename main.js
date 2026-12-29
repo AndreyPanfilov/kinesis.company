@@ -241,6 +241,15 @@
     menu.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", function () { setOpen(false); });
     });
+    /* Close on scroll or tap outside the menu (operator request 2026-12-29) */
+    window.addEventListener("scroll", function () {
+      if (!menu.hidden) setOpen(false);
+    }, { passive: true });
+    document.addEventListener("click", function (e) {
+      if (menu.hidden) return;
+      if (menu.contains(e.target) || toggle.contains(e.target)) return;
+      setOpen(false);
+    });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !menu.hidden) { setOpen(false); toggle.focus(); }
     });
@@ -1224,10 +1233,12 @@
     initForm(); // Initialize form once (Listener handles dict dynamically)
 
     /* Cross-page anchor fix (insights "Consultation" CTA → #contact): some mobile
-       browsers don't scroll to the fragment on navigation. Re-apply the anchor
-       scroll once the page is settled — first shortly after DOM ready, then again
-       after window.load (in case late-loading assets shifted the layout).
-       scrollIntoView honors .section's scroll-margin-top, same as native. */
+       browsers don't scroll to the fragment on navigation — and even when they do,
+       they do it EARLY, before web fonts load. Google Fonts uses display=swap, so
+       the font swap reflows the whole page AFTER window.load (fonts don't block
+       load) — the anchor target drifts away. Re-apply the anchor scroll three times:
+       shortly after DOM ready, after window.load, and once fonts are ready (the
+       final layout). scrollIntoView honors .section's scroll-margin-top = native. */
     function applyHashScroll() {
       var h = location.hash;
       if (!h || h.length < 2) return;
@@ -1237,6 +1248,9 @@
     }
     setTimeout(applyHashScroll, 300);
     window.addEventListener("load", function () { setTimeout(applyHashScroll, 200); });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { setTimeout(applyHashScroll, 150); });
+    }
 
     var lang = currentLang();
     loadContent(lang).then(function (dict) {
