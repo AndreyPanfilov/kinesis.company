@@ -977,5 +977,5 @@ a.qr-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px;
 .nav-links a.is-current { color: var(--accent-deep); }
 @media (max-width: 560px) {
   .article-wrap h1 { font-size: 1.6rem; }
-  .part-nav { flex-direction: column; gap: 0.3rem; }
+  /* part-nav keeps its left/right row on mobile too (operator decision 2026-12-29) */
 }

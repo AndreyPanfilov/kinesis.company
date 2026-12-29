@@ -1223,6 +1223,21 @@
     initHeroLinks();
     initForm(); // Initialize form once (Listener handles dict dynamically)
 
+    /* Cross-page anchor fix (insights "Consultation" CTA → #contact): some mobile
+       browsers don't scroll to the fragment on navigation. Re-apply the anchor
+       scroll once the page is settled — first shortly after DOM ready, then again
+       after window.load (in case late-loading assets shifted the layout).
+       scrollIntoView honors .section's scroll-margin-top, same as native. */
+    function applyHashScroll() {
+      var h = location.hash;
+      if (!h || h.length < 2) return;
+      var el = null;
+      try { el = document.querySelector(h); } catch (err) { return; }
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    setTimeout(applyHashScroll, 300);
+    window.addEventListener("load", function () { setTimeout(applyHashScroll, 200); });
+
     var lang = currentLang();
     loadContent(lang).then(function (dict) {
       if (!dict) return; 
