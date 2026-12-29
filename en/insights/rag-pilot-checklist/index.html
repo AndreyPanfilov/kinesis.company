@@ -166,15 +166,22 @@
         m.hidden = true;
         t.setAttribute('aria-expanded', 'false');
       }
+      var openedAt = 0;
       t.addEventListener('click', function () {
+        if (m.hidden) openedAt = Date.now();
         m.hidden = !m.hidden;
         t.setAttribute('aria-expanded', String(!m.hidden));
       });
       m.querySelectorAll('a').forEach(function (a) {
         a.addEventListener('click', function () { close(); });
       });
-      /* Close on scroll or tap outside the menu (operator request 2026-12-29) */
-      window.addEventListener('scroll', close, { passive: true });
+      /* Close on scroll or tap outside the menu (operator request 2026-12-29).
+         Scroll-close gated: ignore scroll events within 400ms of opening —
+         the opening tap can nudge the scroll position and must not instantly
+         kill the fresh menu. */
+      window.addEventListener('scroll', function () {
+        if (!m.hidden && Date.now() - openedAt > 400) close();
+      }, { passive: true });
       document.addEventListener('click', function (e) {
         if (m.hidden) return;
         if (m.contains(e.target) || t.contains(e.target)) return;

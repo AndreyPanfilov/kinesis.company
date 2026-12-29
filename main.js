@@ -235,15 +235,21 @@
       menu.hidden = !open;
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     }
+    var openedAt = 0;
     toggle.addEventListener("click", function () {
-      setOpen(menu.hidden);
+      var willOpen = menu.hidden;
+      if (willOpen) openedAt = Date.now();
+      setOpen(willOpen);
     });
     menu.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", function () { setOpen(false); });
     });
-    /* Close on scroll or tap outside the menu (operator request 2026-12-29) */
+    /* Close on scroll or tap outside the menu (operator request 2026-12-29).
+       Scroll-close is gated: ignore scroll events within 400ms of opening —
+       the opening tap itself can nudge the scroll position (focus, scroll
+       anchoring, inertia), and that must not instantly kill the fresh menu. */
     window.addEventListener("scroll", function () {
-      if (!menu.hidden) setOpen(false);
+      if (!menu.hidden && Date.now() - openedAt > 400) setOpen(false);
     }, { passive: true });
     document.addEventListener("click", function (e) {
       if (menu.hidden) return;
@@ -1250,6 +1256,26 @@
     window.addEventListener("load", function () { setTimeout(applyHashScroll, 200); });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () { setTimeout(applyHashScroll, 150); });
+    }
+    /* Late-layout correction (belt and suspenders): whatever settles AFTER the
+       timed scrolls above — web fonts on a slow network, images, anything —
+       moves the anchor target. Watch the page size for 15s and re-apply the
+       anchor until the layout is stable or the user takes over with their own
+       scroll (wheel/touch). */
+    if ("ResizeObserver" in window && location.hash.length > 1) {
+      var roSettled = false;
+      var ro = new ResizeObserver(function () {
+        if (roSettled) return;
+        applyHashScroll();
+      });
+      ro.observe(document.body);
+      ["wheel", "touchmove"].forEach(function (ev) {
+        window.addEventListener(ev, function () {
+          roSettled = true;
+          ro.disconnect();
+        }, { passive: true });
+      });
+      setTimeout(function () { roSettled = true; ro.disconnect(); }, 15000);
     }
 
     var lang = currentLang();
