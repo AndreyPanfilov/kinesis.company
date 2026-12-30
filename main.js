@@ -7,20 +7,16 @@
   "use strict";
 
   var LANGS = ["vi", "en", "ru"];
-  var STORAGE_KEY = "kinesis_lang";
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var currentDict = null; // Global dictionary to track current language
 
   /* ---------- i18n ---------- */
 
+  /* Each shell is one language: / = vi, /en/ = en, /ru/ = ru. The path IS the
+     language (clean URLs + per-page canonicals). Legacy ?lang= URLs are
+     redirected to the clean path by the inline guard in <head> before this
+     runs; localStorage preference was removed with the in-place switcher. */
   function currentLang() {
-    var params = new URLSearchParams(window.location.search);
-    var q = params.get("lang");
-    if (LANGS.indexOf(q) !== -1) return q;
-    try {
-      var stored = localStorage.getItem(STORAGE_KEY);
-      if (LANGS.indexOf(stored) !== -1) return stored;
-    } catch (e) { /* private mode */ }
     var def = document.documentElement.getAttribute("data-default-lang");
     return LANGS.indexOf(def) !== -1 ? def : "vi";
   }
@@ -104,19 +100,9 @@
     if (desc && map["meta.description"]) desc.setAttribute("content", map["meta.description"]);
 
     document.documentElement.setAttribute("lang", lang);
-    document.querySelectorAll(".lang-btn").forEach(function (btn) {
-      var active = btn.getAttribute("data-lang") === lang;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-    });
+    /* The language switcher is static per shell (each shell = one language),
+       so the active link's is-active/aria-current is set in the HTML. */
 
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore */ }
-
-    var url = new URL(window.location.href);
-    if (url.searchParams.get("lang") !== lang) {
-      url.searchParams.set("lang", lang);
-      history.replaceState(null, "", url);
-    }
   }
 
   /* ---------- Hero demo (typed Q&A) ---------- */
@@ -1315,28 +1301,8 @@
       demo.start(dict.demo ? dict.demo.qa : []);
     });
 
-    // Language Switcher
-    document.querySelectorAll(".lang-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var next = btn.getAttribute("data-lang");
-        if (!next || next === currentLang()) return;
-
-        // --- CLEAR THE FORM SUCCESS MESSAGE ---
-        var formStatus = document.getElementById("form-status");
-        if (formStatus) {
-          formStatus.textContent = "";
-          formStatus.className = "form-status";
-        }
-        // --------------------------------------
-
-        loadContent(next).then(function (dict) {
-          if (!dict) return;
-          currentDict = dict; // Update dictionary globally on switch
-          applyLang(next, dict);
-          demo.start(dict.demo ? dict.demo.qa : []);
-        });
-      });
-    });
+    /* The language switcher is now plain <a href> links to the clean language
+       paths (/, /en/, /ru/) — no JS needed. */
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

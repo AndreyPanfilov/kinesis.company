@@ -2,6 +2,19 @@
 <html lang="ru" data-default-lang="ru">
 <head>
   <meta charset="utf-8">
+  <script>
+  /* Legacy ?lang= URLs (old links/bookmarks) redirect to the clean language
+     path before anything else runs. No history entry, no loop: the target
+     URL has no query string. */
+  (function () {
+    var m = /[?&]lang=(vi|en|ru)(?:&|$)/i.exec(location.search);
+    if (!m) return;
+    var p = location.pathname.replace(/\/+$/, "");
+    var base = p.replace(/^\/(en|ru)(?=\/|$)/, "") || "";
+    var prefix = m[1] === "vi" ? "" : "/" + m[1];
+    location.replace(prefix + (base === "" ? "" : base) + "/");
+  })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KINESIS AI — Корпоративный приватный ИИ для бизнеса</title>
   <meta name="description" content="KINESIS AI работает на 100% на оборудовании вашего офиса: читает, классифицирует и отвечает со ссылками на контракты, счета и отчеты. Данные никогда не покидают здание.">
@@ -17,6 +30,9 @@
   <meta property="og:description" content="Работает полностью на вашем оборудовании: читает, классифицирует и отвечает со ссылками — договоры, счета, отчёты. Данные не покидают офис.">
   <meta property="og:url" content="https://www.kinesis.company/ru/">
   <meta property="og:image" content="https://www.kinesis.company/assets/og-image.png">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f6f6f4">
 
@@ -74,9 +90,9 @@
       </ul>
       <div class="nav-right">
         <div class="lang-switch" role="group" aria-label="Язык">
-          <button type="button" class="lang-btn" data-lang="vi" aria-pressed="false">VI</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-          <button type="button" class="lang-btn is-active" data-lang="ru" aria-pressed="true">RU</button>
+          <a href="/" class="lang-btn">VI</a>
+          <a href="/en/" class="lang-btn">EN</a>
+          <a href="/ru/" class="lang-btn is-active" aria-current="true">RU</a>
         </div>
         <a class="btn btn-primary nav-cta" href="#contact" data-i18n="nav.cta">Консультация</a>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">

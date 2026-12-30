@@ -2,6 +2,19 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
+  <script>
+  /* Legacy ?lang= URLs (old links/bookmarks) redirect to the clean language
+     path before anything else runs. No history entry, no loop: the target
+     URL has no query string. */
+  (function () {
+    var m = /[?&]lang=(vi|en|ru)(?:&|$)/i.exec(location.search);
+    if (!m) return;
+    var p = location.pathname.replace(/\/+$/, "");
+    var base = p.replace(/^\/(en|ru)(?=\/|$)/, "") || "";
+    var prefix = m[1] === "vi" ? "" : "/" + m[1];
+    location.replace(prefix + (base === "" ? "" : base) + "/");
+  })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cái giá của sự hỗn loạn tài liệu với SME</title>
   <meta name="description" content="25% tuần làm việc mất vào tìm kiếm, 8,6% giá trị hợp đồng bị xói mòn. Con số đã kiểm chứng về hỗn loạn tài liệu — và vì sao chatbot không khắc phục được.">
@@ -17,6 +30,10 @@
   <meta property="og:description" content="25% tuần làm việc mất vào tìm kiếm, 8,6% giá trị hợp đồng bị xói mòn. Con số đã kiểm chứng về hỗn loạn tài liệu — và vì sao chatbot không khắc phục được.">
   <meta property="og:url" content="https://www.kinesis.company/insights/document-chaos-cost-smb/">
   <meta property="og:image" content="https://www.kinesis.company/assets/insights/final_article_01_vi_fig1.png">
+
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f6f6f4">
 
@@ -49,9 +66,9 @@
       </ul>
       <div class="nav-right">
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn is-active" data-href="https://www.kinesis.company/insights/document-chaos-cost-smb/">VI</button>
-          <button type="button" class="lang-btn" data-href="https://www.kinesis.company/en/insights/document-chaos-cost-smb/">EN</button>
-          <button type="button" class="lang-btn" data-href="https://www.kinesis.company/ru/insights/document-chaos-cost-smb/">RU</button>
+          <a href="https://www.kinesis.company/insights/document-chaos-cost-smb/" class="lang-btn is-active" aria-current="true">VI</a>
+          <a href="https://www.kinesis.company/en/insights/document-chaos-cost-smb/" class="lang-btn">EN</a>
+          <a href="https://www.kinesis.company/ru/insights/document-chaos-cost-smb/" class="lang-btn">RU</a>
         </div>
         <a class="btn btn-primary nav-cta" href="../../#contact">Yêu cầu Tư vấn</a>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
@@ -185,9 +202,7 @@
         if (m.contains(e.target) || t.contains(e.target)) return;
         close();
       });
-      document.querySelectorAll('.lang-btn[data-href]').forEach(function (b) {
-        b.addEventListener('click', function () { window.location.href = b.getAttribute('data-href'); });
-      });
+      /* Language switch: plain <a href> links to the clean language paths — no JS. */
     })();
   </script>
 </body>
